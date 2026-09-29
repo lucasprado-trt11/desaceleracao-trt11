@@ -1,0 +1,177 @@
+/* GERADO por scripts/build-tokens.mjs a partir de src/design/tokens.json — não edite. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3-Variable-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/SourceSerif4-Variable-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Source Sans 3", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Literata, Georgia, serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+  --radius-full: 9999px;
+  --container-max: 1200px;
+  --reading-max: 68ch;
+  --touch-target: 44px;
+  --header-height: 72px;
+  --sand: #F7F2E8;
+  --cream: #FCFAF5;
+  --primary-light: #DCEAF5;
+  --moss-light: #DCE9D8;
+  --river-soft: #EEF6F3;
+  --terra-soft: #F4E1D9;
+  --gold-soft: #F4EACF;
+  --line: #D7DDD9;
+  --line-strong: #7C8A84;
+  --ink: #1F2933;
+  --ink-muted: #52606D;
+  --primary: #0F3557;
+  --primary-dark: #09263F;
+  --on-primary: #FFFFFF;
+  --river: #2D7A72;
+  --on-river: #FFFFFF;
+  --forest: #315A45;
+  --terra: #B9654D;
+  --terra-ink: #9A4E38;
+  --gold: #D8A742;
+  --success: var(--river);
+  --warning: #B7791F;
+  --warning-ink: #8A5A12;
+  --error: #B42318;
+  --info: #2B6CB0;
+  --demo-ink: #6B4E0E;
+  --shadow-sm: 0 1px 2px #0f35570d, 0 2px 8px #0f355712;
+  --shadow-lg: 0 8px 24px -6px #0f355724, 0 2px 6px #0f35570f;
+  --focus-ring: 0 0 0 2px #FCFAF5, 0 0 0 5px #0F3557;
+}
+[data-theme="dark"] {
+  --sand: #0E1A24;
+  --cream: #152532;
+  --primary-light: #1B3347;
+  --moss-light: #1A3029;
+  --river-soft: #173532;
+  --terra-soft: #3A231C;
+  --gold-soft: #2B2414;
+  --line: #2A3B48;
+  --line-strong: #5E7282;
+  --ink: #EEF1EC;
+  --ink-muted: #A9B6BF;
+  --primary: #9CC4E4;
+  --primary-dark: #C9DFF1;
+  --on-primary: #0E1A24;
+  --river: #6FC2B6;
+  --on-river: #0E1A24;
+  --forest: #8DC0A2;
+  --terra: #E39A82;
+  --terra-ink: #E39A82;
+  --gold: #E2BC6A;
+  --success: var(--river);
+  --warning: #E8B266;
+  --warning-ink: #E8B266;
+  --error: #F08A7E;
+  --info: #8DB8EC;
+  --demo-ink: #E9CD8C;
+  --shadow-sm: 0 1px 3px #00000080;
+  --shadow-lg: 0 12px 32px -6px #000000b3;
+  --focus-ring: 0 0 0 2px #0E1A24, 0 0 0 5px #E2BC6A;
+  color-scheme: dark;
+}
+[data-theme="contraste"] {
+  --sand: #FFFFFF;
+  --cream: #FFFFFF;
+  --primary-light: #FFFFFF;
+  --moss-light: #FFFFFF;
+  --river-soft: #FFFFFF;
+  --terra-soft: #FFFFFF;
+  --gold-soft: #FFFFFF;
+  --line: #1F2933;
+  --line-strong: #000000;
+  --ink: #000000;
+  --ink-muted: #1F2933;
+  --primary: #09263F;
+  --primary-dark: #000000;
+  --on-primary: #FFFFFF;
+  --river: #1C5650;
+  --on-river: #FFFFFF;
+  --forest: #1F3D2E;
+  --terra: #8A3F2B;
+  --terra-ink: #8A3F2B;
+  --gold: #7A5A12;
+  --success: var(--river);
+  --warning: #6B4E0E;
+  --warning-ink: #6B4E0E;
+  --error: #8B1A10;
+  --info: #1B4A80;
+  --demo-ink: #000000;
+  --shadow-sm: none;
+  --shadow-lg: 0 0 0 2px #000000;
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 5px #000000;
+}
+
+/* Escala tipográfica (rem: respeita o controle de tamanho do texto) */
+:root {
+  --fs-display: 3.75rem;
+  --lh-display: 4rem;
+  --fs-display-mobile: 2.375rem;
+  --lh-display-mobile: 2.75rem;
+  --fs-heading-1: 2.375rem;
+  --lh-heading-1: 2.875rem;
+  --fs-heading-2: 1.6875rem;
+  --lh-heading-2: 2.125rem;
+  --fs-lead: 1.3125rem;
+  --lh-lead: 2.0625rem;
+  --fs-quote: 1.5rem;
+  --lh-quote: 2.25rem;
+  --fs-heading-3: 1.25rem;
+  --lh-heading-3: 1.75rem;
+  --fs-body: 1.125rem;
+  --lh-body: 1.8125rem;
+  --fs-body-sm: 1rem;
+  --lh-body-sm: 1.5625rem;
+  --fs-label: 1rem;
+  --lh-label: 1.375rem;
+  --fs-caption: 0.875rem;
+  --lh-caption: 1.25rem;
+  --fs-overline: 0.875rem;
+  --lh-overline: 1.125rem;
+  --fs-numeral: 3.5rem;
+  --lh-numeral: 3.75rem;
+}
