@@ -33,7 +33,7 @@ export default function Acessibilidade() {
           </ul>
           <h2>Limitações conhecidas</h2>
           <ul>
-            <li>Não há vídeos. As narrações em áudio são de voz sintética em português e sempre têm transcrição. Legendas e conteúdo em Libras dependem de produção institucional.</li>
+            <li>Não há vídeos. As narrações em áudio são de voz neural sintética em português e sempre têm transcrição. Legendas e conteúdo em Libras dependem de produção institucional.</li>
             <li>O mapa é do Google Maps, incorporado depois da sua autorização; cada lugar também tem ficha em texto e link para abrir o mapa em outra aba.</li>
             <li>Ainda não houve validação com pessoas usuárias nem auditoria completa com leitores de tela.</li>
           </ul>

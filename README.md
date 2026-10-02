@@ -9,7 +9,7 @@ Portal navegável com o design do sistema “Desacelera(AÇÃO)” e o conteúdo
 | Lugares (`/mapa`) | `data/source/lugares_desaceleracao.csv` (124 linhas) | Textos, links, fontes e status copiados da planilha, sem edição |
 | Práticas gratuitas (`/praticas-gratuitas`, `/agenda`) | `data/source/praticas_gratuitas.csv` (95 linhas) | Idem. A Agenda lista só os registros de evento, ação, grupo, programa semanal ou curso; **não há datas** porque as fontes não trazem datas futuras |
 | Mapa | Google Maps incorporado a partir do termo de busca do link da planilha | Só carrega depois que a pessoa ativa. **Não há coordenadas nem endereços além dos da planilha** |
-| Áudios | Narração sintética (voz Microsoft Maria, pt-BR) gerada dos roteiros das práticas | Arquivos MP3 em `public/audio` |
+| Áudios | Narração por voz neural (Kokoro, pt-BR, offline) gerada dos roteiros das práticas, com pausas cronometradas | Arquivos MP3 em `public/audio` |
 | Práticas guiadas e conteúdos | Textos de exemplo escritos para o projeto | Precisam de revisão editorial e de saúde |
 | Sala de Bem-Estar | Simulação local, marcada como demonstrativa | O TRT11 não informou locais, horários nem regras |
 
@@ -31,8 +31,21 @@ Abra <http://localhost:3000>.
 | `npm run dev` / `npm run build` / `npm start` | Desenvolvimento, build e produção (geram os tokens antes) |
 | `npm run lint` · `npm run typecheck` · `npm test` | Qualidade |
 | `npm run data` | Regenera `src/data/generated/*.json` a partir dos CSVs de `data/source/` |
-| `npm run audio` | Regenera as narrações (Windows, com voz pt-BR instalada; usa `ffmpeg-static`) |
+| `npm run audio` | Regenera as narrações com o Kokoro (ver "Gerar os áudios") |
 | `npm run tokens` | Regenera `src/styles/tokens.css` a partir de `src/design/tokens.json` |
+
+## Gerar os áudios
+
+Os MP3 já estão em `public/audio`. Para regenerar (por exemplo, ao mudar um roteiro), uma vez:
+
+```bash
+python -m venv scripts/.tts
+scripts/.tts/Scripts/python.exe -m pip install kokoro-onnx soundfile
+# baixe kokoro-v1.0.onnx (~325 MB) e voices-v1.0.bin (~28 MB) de
+# https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 para scripts/.tts/models/
+```
+
+Depois, `npm run audio`. Voz padrão `pf_dora`, velocidade 0,88 (opções `--voice` e `--speed` em `scripts/synthesize_audio.py`). Roda offline; nenhum texto sai do computador.
 
 ## Atualizar os dados
 

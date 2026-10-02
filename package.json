@@ -6,7 +6,7 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "data": "node scripts/build-data.mjs",
-    "audio": "node scripts/build-audio-manifest.mjs && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/synthesize-audio.ps1",
+    "audio": "node scripts/build-audio-manifest.mjs && scripts/.tts/Scripts/python.exe scripts/synthesize_audio.py --force",
     "predev": "npm run tokens",
     "dev": "next dev",
     "prebuild": "npm run tokens",
