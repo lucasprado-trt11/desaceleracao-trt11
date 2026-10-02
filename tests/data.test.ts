@@ -113,9 +113,9 @@ describe('áudios', () => {
 });
 
 describe('conteúdos', () => {
-  it('tem as 12 pautas sugeridas e filtros funcionais', () => {
-    expect(contents).toHaveLength(12);
-    expect(filterContents(contents, { format: 'Checklist' })).toHaveLength(1);
+  it('tem as 12 pautas sugeridas e mais uma e filtros funcionais', () => {
+    expect(contents).toHaveLength(13);
+    expect(filterContents(contents, { format: 'Checklist' })).toHaveLength(2);
     expect(filterContents(contents, { editoria: 'Território e respiro' })).toHaveLength(2);
     expect(filterContents(contents, { maxMinutes: 3 }).every((c) => c.durationMinutes <= 3)).toBe(true);
     expect(filterContents(contents, { query: 'expediente' }).length).toBeGreaterThan(0);

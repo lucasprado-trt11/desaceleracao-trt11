@@ -1,7 +1,7 @@
 import {
   Accessibility, Armchair, ArrowLeft, ArrowRight, BookOpen, Bookmark, Brain, CalendarDays, CalendarPlus, Check,
   ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock, Cloud, Coffee, Contrast, Copy, Download, Droplet,
-  ExternalLink, Eye, FileText, Filter, Footprints, Globe, Hand, Headphones, Heart, Hourglass, Info, Leaf, List,
+  ExternalLink, Eye, House, FileText, Filter, Footprints, Globe, Hand, Headphones, Heart, Hourglass, Info, Leaf, List,
   ListChecks, Lock, Locate, Mail, Map as MapIcon, MapPin, Menu, Mic, Moon, Move, Navigation, Pause, Pencil, PersonStanding,
   Play, Plus, Puzzle, RotateCcw, Save, Search, Send, Share2, ShieldCheck, SmilePlus, Sparkle, Square,
   StretchHorizontal, Sun, SunMoon, Sunrise, Sunset, Timer, Trash2, TriangleAlert, Type, User, Users, Video, Volume2,
@@ -22,7 +22,7 @@ const ICONS: Record<string, LucideIcon> = {
   moon: Moon, sun: Sun, 'circle-help': CircleHelp, mail: Mail, 'share-2': Share2, download: Download,
   'external-link': ExternalLink, navigation: Navigation, plus: Plus, video: Video, 'file-text': FileText, mic: Mic,
   save: Save, pencil: Pencil, copy: Copy, 'calendar-plus': CalendarPlus, globe: Globe, send: Send, locate: Locate,
-  filter: Filter, list: List, map: MapIcon,
+  filter: Filter, list: List, map: MapIcon, home: House,
 };
 
 export type IconProps = { name: string; size?: number; label?: string; strokeWidth?: number; className?: string };

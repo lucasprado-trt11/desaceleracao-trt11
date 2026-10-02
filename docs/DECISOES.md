@@ -17,10 +17,15 @@
 | Mapa | iframe do Google Maps após consentimento | Mapa real sem chave de API; o Google só é contatado depois do clique |
 | Áudio | Voz neural pt-BR `pt-BR-FranciscaNeural` (`edge-tts`) + trilha ambiente original gerada por código; pausas calculadas pela duração real de cada fala; música com ducking e fades; MP3 estéreo 64 kbps | Voz mais natural que as offline testadas (SAPI e Kokoro). Trade-off: usa acesso não oficial ao serviço da Microsoft (só roteiros genéricos, sem dados pessoais). Substituível por locução humana mantendo os nomes dos arquivos |
 | Áudio vs. visual | No modo Áudio a pessoa ouve o arquivo; os modos Animação/Texto usam o temporizador do portal | Os dois não são sincronizados |
+| App mobile | Mesmas rotas do site com "modo app" por CSS (≤720 px ou standalone): abas inferiores, topo compacto, sem rodapé; início próprio em `/app` | Evita duplicar telas; um único código serve site e app. PWA com manifesto e service worker simples |
 | Persistência | `localStorage` (`lib/storage.ts`) | Sem backend; só por escolha da pessoa (exceto preferências) |
 | Formulários | Removidos os de contato e de sugestão | Sem canal oficial, um formulário seria fingimento de envio |
 | Sala de Bem-Estar | Simulação local (`BookingService`), marcada como demonstrativa | Requisito do briefing; dados institucionais pendentes |
 | Testes | Vitest + Testing Library + axe-core | Fluxos críticos, privacidade e a11y básica |
+
+## Referência: app SAMia
+
+Explorei as telas públicas do app SAMia (samia.app.br) como modelo de estrutura. O que ele mostra sobre desacelerar: Respiração Quadrada, Respiração 4-7-8 e uma jornada de Desconexão Digital; as categorias Meditação e Cognitivo estavam vazias e não havia jogos visíveis. **Nenhum texto, áudio ou imagem deles foi copiado.** Acrescentei ao portal, com texto próprio, a prática Respiração 4-7-8 (com áudio) e o conteúdo "Pausas das telas". A Respiração Quadrada, os jogos e as meditações de chegada e de encerramento já existiam.
 
 ## Textos e conteúdos
 
@@ -29,7 +34,7 @@ Os textos das práticas e dos 12 conteúdos foram escritos para o projeto com pa
 ## Limitações conhecidas
 
 - Não foi possível verificar visualmente o quadro do Google Maps no navegador de teste (a requisição ao Google é feita; o desenho do mapa não foi conferido).
-- Sem autenticação, banco, e-mail, PWA/offline ou analytics.
+- Sem autenticação, banco, e-mail ou analytics. O modo offline guarda só as páginas já visitadas; instalar como app exige HTTPS (ou localhost), e a intranet em HTTP não oferece instalação.
 - Sem vídeos. Áudio em voz neural sintética com música de fundo (não foi avaliado de ouvido por mim).
 - Sem auditoria com leitores de tela nem teste com pessoas usuárias.
 - Os registros CNES confirmam o serviço de PICS na unidade, não a modalidade, o dia nem o horário (a planilha e o site dizem isso).

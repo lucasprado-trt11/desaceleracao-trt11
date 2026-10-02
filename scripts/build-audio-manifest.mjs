@@ -1,12 +1,13 @@
 // Monta os roteiros de narração a partir dos textos das práticas e dos conteúdos em áudio.
 // Requer Node 22.18+ (leitura direta de .ts). Saída: scripts/.audio/manifest.json
-// Quem sintetiza é scripts/synthesize_audio.py (Kokoro, offline), que mede cada fala e calcula as pausas.
+// Quem sintetiza é scripts/synthesize_audio.py (voz neural + música), que mede cada fala e calcula as pausas.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { practices } from '../src/data/practices.ts';
 import { contents } from '../src/data/contents.ts';
 
 const SPOKEN_TITLE = {
   'respiracao-4-6': 'Respiração quatro, seis',
+  'respiracao-4-7-8': 'Respiração quatro, sete, oito',
   'grounding-5-4-3-2-1': 'Grounding cinco, quatro, três, dois, um',
 };
 

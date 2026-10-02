@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { isTabRoot } from '@/lib/appTabs';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { Button, Wordmark } from '@/components/ui/primitives';
@@ -69,6 +70,7 @@ export function SiteHeader() {
   const [a11y, setA11y] = useState(false);
   const [search, setSearch] = useState(false);
   const a11yBtn = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
 
   const [lastPath, setLastPath] = useState(path);
   if (lastPath !== path) {
@@ -98,7 +100,12 @@ export function SiteHeader() {
         Pular para o conteúdo
       </a>
       <div className="dz-header-bar">
-        <Link href="/" className="dz-header-brand" aria-label="Desacelera(AÇÃO), início">
+        {isTabRoot(path) ? null : (
+          <button type="button" className="dz-iconbtn app-back" aria-label="Voltar" onClick={() => router.back()}>
+            <Icon name="chevron-left" size={24} />
+          </button>
+        )}
+        <Link href={"/"} className="dz-header-brand" aria-label="Desacelera(AÇÃO), início">
           <Wordmark showOrg />
         </Link>
         <div className="dz-header-tools">

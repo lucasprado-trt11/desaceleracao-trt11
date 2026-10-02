@@ -15,6 +15,16 @@ Portal navegável com o design do sistema “Desacelera(AÇÃO)” e o conteúdo
 
 Nada foi inferido além das planilhas: onde a planilha diz “confirmar horário”, o site diz o mesmo.
 
+## App no celular
+
+Em telas de até 720 px (e quando instalado na tela inicial) o portal vira um app: topo compacto com busca e acessibilidade, **barra de abas inferior** (Início, Pausar, Mente, Lugares, Mais), botão de voltar nas telas internas e sem rodapé. Todas as telas do site funcionam dentro dele.
+
+- **Início do app:** `/app` (saudação por horário, necessidades, pausa do dia, atalhos, um lugar do mapa e conteúdos). **Mais:** `/app/mais`.
+- **Primeiro uso:** folha de boas-vindas que explica que não há login nem coleta de dados.
+- **Instalável (PWA):** manifesto, ícones gerados (`/pwa-icon/192|512`) e service worker (`public/sw.js`) com cache do essencial e página `/offline`. Áudios e mapa não ficam em cache. O service worker só é registrado em produção.
+- **Instalar:** Android/Chrome "Adicionar à tela inicial"; iPhone/Safari "Compartilhar → Adicionar à Tela de Início". O navegador exige HTTPS (ou localhost) para oferecer a instalação.
+- Referência de estrutura: app SAMia (abas inferiores e folha de privacidade). Textos, identidade e comportamento são próprios; aqui não há coleta.
+
 ## Executar
 
 Requisitos: Node.js 22.18+ (para os scripts) e npm.

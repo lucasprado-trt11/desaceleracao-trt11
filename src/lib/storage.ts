@@ -76,6 +76,7 @@ export const KEYS = {
   favorites: 'dz:favorites',
   bookings: 'dz:bookings',
   mapConsent: 'dz:mapconsent',
+  welcome: 'dz:welcome',
   brainDump: 'dz:braindump',
   suggestions: 'dz:suggestions',
 } as const;

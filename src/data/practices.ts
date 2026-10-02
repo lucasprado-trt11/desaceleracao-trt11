@@ -267,6 +267,29 @@ export const practices: Practice[] = [
     transcript:
       'Afaste levemente os dentes e solte a língua. Deixe a mandíbula pesar. Abra as mãos, solte os dedos e respire uma vez.',
   },
+  {
+    id: 'p11',
+    slug: 'respiracao-4-7-8',
+    title: 'Respiração 4-7-8',
+    shortDescription: 'Um ritmo mais longo de expiração para desacelerar, indicado para o fim do dia ou antes de dormir.',
+    durations: [120, 180, 300],
+    durationLabel: '2 a 5 min',
+    category: 'Respirar',
+    needs: ['ansioso', 'encerrar', 'cansado', 'sobrecarregado'],
+    contexts: ['sentado', 'sem-fones', 'silenciosa'],
+    format: ['text', 'animation', 'audio'],
+    icon: 'moon',
+    tone: 'primary',
+    breath: { inhale: 4, hold: 7, exhale: 8 },
+    steps: [
+      'Sente-se com a coluna apoiada e as mãos soltas no colo.',
+      'Inspire pelo nariz contando até quatro.',
+      'Segure o ar, sem forçar, contando até sete.',
+      'Expire devagar contando até oito. Se segurar o ar incomodar, encurte a pausa.',
+    ],
+    transcript:
+      'Sente-se com a coluna apoiada. Inspire contando um, dois, três, quatro. Segure, sem forçar, até sete. Expire devagar, contando até oito. Se sentir tontura ou desconforto, volte à respiração natural. Repita no seu ritmo até o tempo terminar.',
+  },
 ];
 
 export function getPractice(slug: string) {

@@ -361,6 +361,35 @@ export const contents: ContentItem[] = [
       { type: 'p', text: 'Uma pergunta simples ajuda: depois dessa pausa, estou mais disponível ou apenas menos pressionado(a)? Se a resposta for a segunda, talvez seja hora de olhar para o que está sendo evitado e dividir em uma primeira ação pequena.' },
           ],
   },
+  {
+    id: 'c13',
+    slug: 'pausas-das-telas',
+    title: 'Pausas das telas: cinco passos pequenos para desconectar com limites',
+    subtitle: 'Reconquistar atenção e tempo, sem culpa e sem radicalismo.',
+    excerpt: 'Um checklist curto para criar espaços sem tela ao longo do dia.',
+    type: 'checklist',
+    category: 'Trabalho sustentável',
+    durationLabel: '3 min',
+    durationMinutes: 3,
+    publishedAt: '2026-10-05',
+    author: AUTHOR,
+    tags: ['desconexão', 'telas', 'limites'],
+    needs: ['cansado', 'encerrar', 'disperso'],
+    tone: 'terra',
+    sun: 170,
+    relatedPractice: 'pausa-visual',
+    checklist: [
+      'Escolhi um horário do dia sem notificações, mesmo que curto.',
+      'Combinei com a equipe o que é urgente e como me encontrar nesses casos.',
+      'Deixei o celular fora do alcance durante uma refeição.',
+      'Fiz uma pausa visual olhando para longe da tela.',
+      'Escolhi um momento antes de dormir sem tela.',
+    ],
+    body: [
+      { type: 'p', text: 'Desconectar não é largar o trabalho nem se isolar: é decidir quando as telas entram na sua atenção. Comunicar o combinado com clareza e manter uma forma de contato para emergências costuma trazer tranquilidade a todos.' },
+      { type: 'p', text: 'Use a lista como ideia, não como meta. Faça o que couber hoje; um passo já conta. Os itens não são salvos.' },
+    ],
+  },
 ];
 
 export function getContent(slug: string) {
