@@ -14,7 +14,7 @@ const starts = (path: string, base: string) => path === base || path.startsWith(
 /** Qual aba está ativa para um caminho. Tudo que não é de uma aba cai em "Mais". */
 export function tabFor(path: string): AppTab['id'] {
   if (path === '/app' || path === '/') return 'inicio';
-  if (starts(path, '/pausar-agora') || starts(path, '/jogar-e-focar')) return 'pausar';
+  if (starts(path, '/pausar-agora') || starts(path, '/pausas-energizantes') || starts(path, '/jogar-e-focar')) return 'pausar';
   if (starts(path, '/descarregar-a-mente')) return 'mente';
   if (starts(path, '/mapa') || starts(path, '/praticas-gratuitas')) return 'lugares';
   return 'mais';

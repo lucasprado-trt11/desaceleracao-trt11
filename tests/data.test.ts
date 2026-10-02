@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { availableCount, firstBookableDate, isWeekday, parseIso, slotsFor } from '@/data/booking';
 import { contents, filterContents } from '@/data/contents';
 import { CATEGORY_WORDS, embedUrl, filterPlaces, placeCities, places } from '@/data/places';
+import { energizers, filterEnergizers } from '@/data/energizers';
 import { filterPractices, practiceOfTheDay, practices } from '@/data/practices';
 import { agendaPrograms, filterPrograms, isCnesUnit, namedPrograms, programs } from '@/data/programs';
 import { searchAll } from '@/lib/search';
@@ -100,6 +101,23 @@ describe('práticas gratuitas (data/source/praticas_gratuitas.csv)', () => {
     expect(filterPrograms(programs, { city: 'Manicore' })).toHaveLength(13);
     expect(filterPrograms(programs, { kind: 'Programas e ações' })).toHaveLength(namedPrograms.length);
     expect(filterPrograms(programs, { query: 'ioga' }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('pausas energizantes (fonte externa)', () => {
+  it('traz 17 atividades, sem as duas de medição, e só dados que a fonte indica', () => {
+    expect(energizers).toHaveLength(17);
+    expect(energizers.some((e) => /Stairway|Walk or Wheel/.test(e.original))).toBe(false);
+    expect(new Set(energizers.map((e) => e.slug)).size).toBe(17);
+    expect(energizers.find((e) => e.original === 'Play Catch!')?.duration).toBe('10 a 15 minutos');
+    expect(energizers.find((e) => e.original === 'Energy Shake')?.duration).toBeUndefined();
+  });
+
+  it('filtra por material, duração e modo online', () => {
+    expect(filterEnergizers(energizers, { noMaterials: true }).every((e) => e.materials.length === 0)).toBe(true);
+    expect(filterEnergizers(energizers, { withDuration: true }).every((e) => e.duration)).toBe(true);
+    expect(filterEnergizers(energizers, { online: true }).map((e) => e.original)).toEqual(['Move to the Music!']);
+    expect(filterEnergizers(energizers, { query: 'musica' }).length).toBeGreaterThan(0);
   });
 });
 

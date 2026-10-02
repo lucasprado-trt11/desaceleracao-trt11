@@ -16,3 +16,4 @@
 | Acessibilidade | Libras, legendas, validação com pessoas usuárias | Ver `ACESSIBILIDADE.md` |
 | Hospedagem, analytics, agenda corporativa | Ambiente, domínio, ferramenta e calendário | Não definidos |
 | Google Maps | Aprovação de uso do incorporado pelo TRT11 | Ativado apenas por ação da pessoa |
+| Fonte externa | Autorização de uso das atividades adaptadas de Workplace Strategies for Mental Health | Texto próprio, com crédito e link; confirmar licença |

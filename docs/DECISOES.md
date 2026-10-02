@@ -27,6 +27,10 @@
 
 Explorei as telas públicas do app SAMia (samia.app.br) como modelo de estrutura. O que ele mostra sobre desacelerar: Respiração Quadrada, Respiração 4-7-8 e uma jornada de Desconexão Digital; as categorias Meditação e Cognitivo estavam vazias e não havia jogos visíveis. **Nenhum texto, áudio ou imagem deles foi copiado.** Acrescentei ao portal, com texto próprio, a prática Respiração 4-7-8 (com áudio) e o conteúdo "Pausas das telas". A Respiração Quadrada, os jogos e as meditações de chegada e de encerramento já existiam.
 
+## Fonte externa: pausas energizantes
+
+`/pausas-energizantes` adapta (traduz e reescreve) 17 das 19 atividades do recurso *Energizing Break Activities*, de Workplace Strategies for Mental Health / The Canada Life Assurance Company. Duração, materiais e benefícios são os da fonte; onde ela não informa, o site também não. Ficaram de fora "Stairway/Activity Challenge" (lista de nomes por uso de escadas) e "Walk or Wheel to Wellness" (pedômetro), por contrariarem o princípio de não medir nem comparar pessoas. O crédito e o link da fonte estão na própria página. Pendente: confirmar com o TRT11 a autorização de uso do conteúdo da fonte.
+
 ## Textos e conteúdos
 
 Os textos das práticas e dos 12 conteúdos foram escritos para o projeto com palavras próprias, inspirados em ideias de slow living e de desconexão saudável do trabalho (leituras citadas em **Sobre**). Não vêm das planilhas e precisam de revisão editorial e, nos temas de saúde, de profissionais.

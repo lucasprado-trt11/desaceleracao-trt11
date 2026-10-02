@@ -11,6 +11,7 @@ const GROUPS: { title: string; items: { href: string; icon: string; label: strin
     title: 'Explorar',
     items: [
       { href: '/conteudos', icon: 'book-open', label: 'Conteúdos', hint: 'Textos, áudios, checklists e quizzes' },
+      { href: '/pausas-energizantes', icon: 'sparkle', label: 'Pausas energizantes', hint: 'Ideias para mexer o corpo e se conectar' },
       { href: '/jogar-e-focar', icon: 'puzzle', label: 'Jogar e focar', hint: 'Rio do Fôlego, Cinco Sentidos, Nuvens' },
       { href: '/praticas-gratuitas', icon: 'heart', label: 'Práticas gratuitas', hint: 'Programas e unidades do SUS' },
       { href: '/agenda', icon: 'calendar-days', label: 'Agenda', hint: 'Programas e ações públicas' },
