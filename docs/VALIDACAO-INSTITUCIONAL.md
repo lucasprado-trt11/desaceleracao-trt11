@@ -12,7 +12,7 @@
 | Conteúdo clínico | Revisão por profissionais de saúde | Textos de exemplo com avisos de saúde |
 | Canais de apoio | Serviços internos a divulgar | SAMU (192) e CVV (188) citados como serviços públicos gerais |
 | Contato | E-mail ou formulário oficial | Página informa que o canal não foi definido |
-| Áudio | Locução humana (opcional) | Voz neural sintética (Kokoro); trocar os MP3 mantendo os nomes |
+| Áudio | Locução humana (opcional) e aprovação de uso do serviço neural da Microsoft | Voz neural sintética com música original; trocar os MP3 mantendo os nomes |
 | Acessibilidade | Libras, legendas, validação com pessoas usuárias | Ver `ACESSIBILIDADE.md` |
 | Hospedagem, analytics, agenda corporativa | Ambiente, domínio, ferramenta e calendário | Não definidos |
 | Google Maps | Aprovação de uso do incorporado pelo TRT11 | Ativado apenas por ação da pessoa |
