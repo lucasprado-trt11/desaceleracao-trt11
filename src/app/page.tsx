@@ -1,255 +1,237 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { HomeSlots } from '@/components/booking/HomeSlots';
-import { HeroArt } from '@/components/layout/HeroArt';
-import { SectionHead } from '@/components/layout/PageChrome';
-import { PlaceCard } from '@/components/map/PlaceCard';
-import { ProgramCard } from '@/components/programs/ProgramCard';
-import { ContentCard } from '@/components/ui/cards';
-import { Icon } from '@/components/ui/Icon';
-import { Button, Notice, Tag } from '@/components/ui/primitives';
+import { IndexList } from '@/components/layout/IndexList';
+import { Marquee } from '@/components/layout/Marquee';
+import { RiverScene } from '@/components/layout/RiverScene';
+import { Sentence } from '@/components/layout/Sentence';
 import { DayPause } from '@/components/practices/DayPause';
-import { DurationBrowser } from '@/components/practices/DurationBrowser';
+import { PracticeIndex } from '@/components/practices/PracticeIndex';
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/primitives';
 import { CONTENT_FORMATS, contents } from '@/data/contents';
 import { energizers } from '@/data/energizers';
 import { getPlace, places } from '@/data/places';
 import { practices } from '@/data/practices';
 import { getProgram, programs } from '@/data/programs';
 
+function Label({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <p className="label">
+      <span className="label-n">{n}</span>
+      {children}
+    </p>
+  );
+}
+
+function Head({ n, over, title, href, link, id }: { n: string; over: string; title: ReactNode; href?: string; link?: string; id: string }) {
+  return (
+    <header className="head">
+      <div>
+        <Label n={n}>{over}</Label>
+        <h2 id={id} className="mega-sm">
+          {title}
+        </h2>
+      </div>
+      {href && link ? (
+        <Link href={href} className="head-link">
+          {link} <Icon name="arrow-right" size={18} />
+        </Link>
+      ) : null}
+    </header>
+  );
+}
+
+/** Pequenas peças ilustradas encaixadas no meio da frase (como a imagem inclinada dentro do texto no CALM). */
+function InlineArt({ kind }: { kind: 'sun' | 'wave' }) {
+  return (
+    <span className={`inline-art inline-art-${kind}`} aria-hidden="true">
+      <svg viewBox="0 0 120 80" focusable="false" preserveAspectRatio="xMidYMid slice">
+        {kind === 'sun' ? (
+          <>
+            <rect width="120" height="80" fill="var(--primary-light)" />
+            <circle cx="60" cy="46" r="22" fill="var(--gold)" />
+            <path d="M0 52 C 20 44, 40 60, 60 52 S 100 44, 120 50 L120 80 L0 80 Z" fill="var(--river)" opacity=".85" />
+            <path d="M0 64 C 24 56, 44 72, 64 64 S 104 58, 120 62 L120 80 L0 80 Z" fill="var(--primary)" />
+          </>
+        ) : (
+          <>
+            <rect width="120" height="80" fill="var(--river-soft)" />
+            {[0, 1, 2, 3].map((i) => (
+              <path key={i} d={`M0 ${20 + i * 15} C 20 ${8 + i * 15}, 40 ${34 + i * 15}, 60 ${20 + i * 15} S 100 ${8 + i * 15}, 120 ${18 + i * 15}`} fill="none" stroke="var(--river)" strokeWidth="3" opacity={0.35 + i * 0.2} />
+            ))}
+          </>
+        )}
+      </svg>
+    </span>
+  );
+}
+
 function MapArt() {
   return (
-    <svg className="map-svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path className="mp-water" d="M-20 330 C 120 300, 180 380, 320 340 S 520 250, 640 290" />
-      <path className="mp-water2" d="M300 -10 C 280 90, 360 160, 330 240 S 300 320, 320 345" />
-      <path className="mp-road" d="M0 120 L 600 170 M 140 0 L 190 440 M 420 0 L 470 440 M 0 250 L 600 210" />
-      <circle className="mp-pin" cx="120" cy="200" r="11" />
-      <circle className="mp-pin" cx="250" cy="110" r="11" />
-      <circle className="mp-pin-on" cx="380" cy="300" r="15" />
-      <circle className="mp-pin" cx="520" cy="120" r="11" />
-      <rect className="mp-pin-i" x="440" y="230" width="22" height="22" rx="6" />
-      <circle className="mp-pin" cx="200" cy="380" r="11" />
+    <svg className="map-art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path className="mp-water" d="M-20 400 C 200 360, 320 450, 560 400 S 900 300, 1240 350" />
+      <path className="mp-water2" d="M620 -10 C 600 100, 700 190, 660 280 S 620 390, 650 410" />
+      <path className="mp-road" d="M0 150 L 1200 210 M 240 0 L 320 520 M 840 0 L 920 520 M 0 300 L 1200 250" />
+      {[[200, 230], [420, 120], [700, 360], [980, 160], [1080, 300], [330, 420]].map(([x, y], i) => (
+        <circle key={i} className={i === 2 ? 'mp-pin-on' : 'mp-pin'} cx={x} cy={y} r={i === 2 ? 15 : 10} />
+      ))}
     </svg>
   );
 }
 
-function GameArt({ kind }: { kind: 'rio' | 'sentidos' | 'nuvens' }) {
-  return (
-    <div className={`game-art game-art-${kind}`}>
-      <svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true">
-        {kind === 'rio' &&
-          [0, 1, 2, 3].map((i) => (
-            <path key={i} d={`M0 ${52 + i * 20} C 60 ${30 + i * 20}, 110 ${76 + i * 20}, 170 ${52 + i * 20} S 260 ${30 + i * 20}, 300 ${52 + i * 20}`} fill="none" stroke="currentColor" strokeWidth="2.5" opacity={0.25 + i * 0.22} />
-          ))}
-        {kind === 'sentidos' &&
-          [5, 4, 3, 2, 1].map((n, i) => <circle key={n} cx={34 + i * 58} cy="75" r={7 + n * 4.6} fill="currentColor" opacity={0.14 + i * 0.17} />)}
-        {kind === 'nuvens' &&
-          [[26, 30, 108], [150, 20, 84], [54, 76, 128], [196, 70, 88], [30, 118, 70]].map((c, i) => (
-            <rect key={i} x={c[0]} y={c[1]} width={c[2]} height="30" rx="15" fill="currentColor" opacity={i % 2 ? 0.45 : 0.9} />
-          ))}
-      </svg>
-    </div>
-  );
-}
-
-function Chapter({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
-  return (
-    <section className={`chapter ${className ?? ''}`} aria-labelledby={id}>
-      {children}
-    </section>
-  );
-}
-
-const NEEDS = [
-  { n: '01', title: 'Estou sem tempo', hint: 'Uma prática de 1 minuto', href: '/pausar-agora/pausa-visual', cls: 'need-a' },
-  { n: '02', title: 'Estou ansioso(a)', hint: 'Grounding 5-4-3-2-1 · 3 min', href: '/pausar-agora/grounding-5-4-3-2-1', cls: 'need-b' },
-  { n: '03', title: 'Estou sobrecarregado(a)', hint: 'Descarregar a mente', href: '/descarregar-a-mente', cls: 'need-c' },
-  { n: '04', title: 'Quero me cuidar', hint: 'Todas as práticas, de 30 s a 15 min', href: '/pausar-agora', cls: 'need-d' },
-];
-
 export default function Home() {
   const featured = contents.filter((c) => c.isFeatured).slice(0, 3);
   const place = getPlace('parque-municipal-ponte-dos-bilhares')!;
-  const featuredPrograms = ['baby-spa-ubs-aygara-motta-pereira', 'usf-dr-jose-rayol-dos-santos'].map((s) => getProgram(s)!);
-  const stats = [
-    { n: places.length, label: 'lugares reais para uma pausa, com mapa e fonte', href: '/mapa' },
-    { n: programs.length, label: 'registros de onde praticar de graça', href: '/praticas-gratuitas' },
-    { n: practices.length, label: 'práticas guiadas, várias com áudio', href: '/pausar-agora' },
-    { n: energizers.length, label: 'pausas energizantes para o trabalho', href: '/pausas-energizantes' },
-  ];
+  const programItems = ['baby-spa-ubs-aygara-motta-pereira', 'usf-dr-jose-rayol-dos-santos', 'prefeitura-com-voce-acoes-itinerantes', 'instituto-gnostico-de-antropologia-iga-manaus']
+    .map((s) => getProgram(s)!)
+    .map((p) => ({ title: p.name, sub: p.practices, meta: `${p.city} (${p.uf}) · ${p.free}`, href: `/praticas-gratuitas/${p.slug}`, aside: p.city }));
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-t">
-        <div className="pg-wrap hero-in">
-          <div className="hero-copy">
-            <p className="hero-kicker">Seu tempo também importa</p>
-            <h1 id="hero-t" className="hero-title">
-              Como está o seu <em>ritmo</em> hoje?
-            </h1>
-            <p className="hero-lead">Escolha um momento para respirar, organizar a mente, recuperar o foco ou encontrar um lugar para desacelerar.</p>
-            <div className="hero-ctas">
-              <Button variant="primary" size="lg" icon="wind" href="/pausar-agora">
-                Pausar agora
-              </Button>
-              <Link className="hero-link" href="/descarregar-a-mente">
-                Descarregar a mente <Icon name="arrow-right" size={18} />
-              </Link>
-            </div>
-          </div>
-          <div className="hero-arch">
-            <HeroArt />
-          </div>
+      <section className="s-hero" aria-labelledby="hero-t">
+        <RiverScene />
+        <div className="wrap s-hero-in">
+          <p className="kicker">Seu tempo também importa</p>
+          <h1 id="hero-t" className="mega">
+            Como está o seu <em>ritmo</em> hoje?
+          </h1>
+          <p className="s-hero-lead">Escolha um momento para respirar, organizar a mente, recuperar o foco ou encontrar um lugar para desacelerar.</p>
         </div>
       </section>
 
-      <div className="pg-wrap">
-        <section className="chapter chapter-tight" aria-label="Escolha pela sua necessidade">
-          <ul className="need-bento">
-            {NEEDS.map((x) => (
-              <li key={x.n} className={`need ${x.cls}`}>
-                <Link href={x.href} className="need-link">
-                  <span className="need-n">{x.n}</span>
-                  <span className="need-t">{x.title}</span>
-                  <span className="need-h">{x.hint}</span>
-                  <span className="need-go" aria-hidden="true">
-                    <Icon name="arrow-right" size={22} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <section className="field field-sand" aria-labelledby="sent-t">
+        <div className="wrap">
+          <Label n="00">
+            <span id="sent-t">Comece por aqui</span>
+          </Label>
+          <Sentence />
+        </div>
+      </section>
 
-      <section className="chapter-dark" aria-labelledby="day-t">
-        <div className="pg-wrap">
+      <Marquee />
+
+      <section className="field field-deep" aria-labelledby="day-t">
+        <div className="wrap">
           <DayPause />
         </div>
       </section>
 
-      <div className="pg-wrap">
-        <Chapter id="dur-t" className="hm-fan">
-          <SectionHead n="02" id="dur-t" over="Pausar agora" title="Quanto tempo você tem?" sub="Práticas de 30 segundos a 15 minutos, pensadas para fazer sentado(a), em silêncio e sem fones." link="Ver todas as práticas" href="/pausar-agora" />
-          <DurationBrowser />
-        </Chapter>
+      <section className="field field-sand" aria-labelledby="dur-t">
+        <div className="wrap">
+          <Head id="dur-t" n="02" over="Pausar agora" title={<>Quanto tempo <em>você</em> tem?</>} href="/pausar-agora" link="Ver todas as práticas" />
+          <PracticeIndex />
+        </div>
+      </section>
 
-        <section className="stats" aria-label="O portal em números">
-          <ul>
-            {stats.map((s) => (
-              <li key={s.label}>
-                <Link href={s.href} className="stat">
-                  <span className="stat-n">{s.n}</span>
-                  <span className="stat-l">{s.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <Chapter id="dump-t">
-          <div className="hm-dump">
-            <div className="hm-dump-art" aria-hidden="true">
-              <div className="hm-note" style={{ rotate: '-2deg' }}>Preparar a reunião de quinta<span className="k">Planejar</span></div>
-              <div className="hm-note" style={{ rotate: '1.5deg', marginLeft: 18 }}>Beber água<span className="k">Fazer agora</span></div>
-              <div className="hm-note" style={{ rotate: '-1deg' }}>Confirmar dado com a secretaria<span className="k">Consultar</span></div>
-              <div className="hm-note" style={{ rotate: '2.5deg', marginLeft: 28 }}>Resolver tudo hoje<span className="k">Deixar ir</span></div>
-            </div>
-            <div className="dump-copy">
-              <p className="pg-over" style={{ color: 'var(--terra-ink)' }}>
-                <span className="pg-idx">03</span>Descarregar a mente
-              </p>
-              <h2 id="dump-t" className="pg-h2">O que está ocupando sua <em>mente</em> agora?</h2>
-              <p className="pg-lead">Escreva sem organizar, sem corrigir e sem se cobrar. Depois, se quiser, separe o que fazer agora, planejar, pedir ajuda ou deixar ir.</p>
-              <Notice tone="privacy" title="Nada é salvo por padrão">O texto não sai do seu navegador e não é analisado.</Notice>
-              <Button variant="primary" icon="brain" href="/descarregar-a-mente">Começar a escrever</Button>
-            </div>
-          </div>
-        </Chapter>
-
-        <Chapter id="games-t" className="hm-games">
-          <SectionHead n="04" id="games-t" over="Jogar e focar" title="Jogos para desacelerar" sub="De 1 a 5 minutos. Sem pontos, sem ranking, sem pressa." link="Ver jogos" href="/jogar-e-focar" />
-          <div className="games">
-            <article className="game game-rio">
-              <GameArt kind="rio" />
-              <h3 className="game-t"><Link className="dz-stretch" href="/jogar-e-focar/rio-do-folego">Rio do Fôlego</Link></h3>
-              <p className="game-p">Siga o movimento lento da água: inspire na cheia, expire na vazante.</p>
-              <div className="dz-tags-row"><Tag>1–5 min</Tag><Tag>Som desligado</Tag></div>
-            </article>
-            <article className="game game-sentidos">
-              <GameArt kind="sentidos" />
-              <h3 className="game-t"><Link className="dz-stretch" href="/jogar-e-focar/cinco-sentidos">Cinco Sentidos</Link></h3>
-              <p className="game-p">Um cartão por vez para voltar ao presente. Pule o que não fizer sentido.</p>
-              <div className="dz-tags-row"><Tag>3 min</Tag><Tag>Privado</Tag></div>
-            </article>
-            <article className="game game-nuvens">
-              <GameArt kind="nuvens" />
-              <h3 className="game-t"><Link className="dz-stretch" href="/jogar-e-focar/organize-as-nuvens">Organize as Nuvens</Link></h3>
-              <p className="game-p">Mova pensamentos para Agora, Depois, Delegar ou Deixar ir.</p>
-              <div className="dz-tags-row"><Tag>2–4 min</Tag><Tag>Teclado ou toque</Tag></div>
-            </article>
-          </div>
-        </Chapter>
-
-        <Chapter id="map-t">
-          <SectionHead n="05" id="map-t" over="Mapa Desacelera(AÇÃO)" title="Tempo, natureza, cultura e respiro perto de você" sub={`${places.length} lugares em Manaus, Boa Vista e no interior do Amazonas, com mapa real e a fonte de cada informação.`} link="Abrir o mapa" href="/mapa" />
-          <div className="hm-map">
-            <div className="hm-map-canvas">
-              <MapArt />
-              <div className="hm-map-chips">
-                <Tag tone="forest" icon="map-pin">Manaus</Tag>
-                <Tag>Ao ar livre</Tag>
-                <Tag>Até 15 min</Tag>
-              </div>
-            </div>
-            <div className="hm-map-side">
-              <PlaceCard place={place} />
-            </div>
-          </div>
-        </Chapter>
-
-        <Chapter id="cont-t">
-          <SectionHead n="06" id="cont-t" over="Conteúdos" title="Para ler, ouvir e guardar" link="Todos os conteúdos" href="/conteudos" />
-          <div className="pg-grid3">
-            {featured.map((c) => (
-              <ContentCard key={c.id} type={CONTENT_FORMATS[c.type]} editoria={c.category} title={c.title} duration={c.durationLabel} tone={c.tone} sun={c.sun} href={`/conteudos/${c.slug}`} />
-            ))}
-          </div>
-        </Chapter>
-
-        <Chapter id="ag-t">
-          <SectionHead n="07" id="ag-t" over="Práticas gratuitas" title="Onde praticar de graça" sub="Programas e unidades do SUS com práticas integrativas, com fonte e status de verificação." link="Ver todas" href="/praticas-gratuitas" />
-          <ul className="pg-grid2 mp-cards">
-            {featuredPrograms.map((p) => (
-              <li key={p.id}>
-                <ProgramCard program={p} />
-              </li>
-            ))}
-          </ul>
-        </Chapter>
-
-        <Chapter id="room-t">
-          <div className="pg-band hm-room">
-            <div className="hm-room-copy">
-              <p className="pg-over" style={{ color: 'var(--primary)' }}>
-                <span className="pg-idx">08</span>Sala de Bem-Estar
-              </p>
-              <h2 id="room-t" className="pg-h2">Reserve um tempo e um espaço para <em>você</em>.</h2>
-              <p className="pg-lead" style={{ color: 'var(--ink)' }}>Pausa silenciosa, meditação, descanso breve ou alongamento leve — em horários reservados.</p>
-              <div className="dz-controls" style={{ justifyContent: 'flex-start' }}>
-                <Button variant="primary" icon="calendar-days" href="/sala-de-bem-estar/agendar">Agendar sala</Button>
-                <Button variant="quiet" href="/sala-de-bem-estar#regras">Ver regras de uso</Button>
-              </div>
-            </div>
-            <HomeSlots />
-          </div>
-        </Chapter>
-
-        <section className="manifesto">
-          <p className="hm-manifest">
-            Desacelerar não é abandonar a ação. É agir com <em>mais presença, clareza e cuidado.</em>
+      <section className="field field-statement" aria-label="Manifesto">
+        <div className="wrap">
+          <p className="statement">
+            Desacelerar não é abandonar a <InlineArt kind="sun" /> ação. É agir com <em>mais presença</em>, <em>clareza</em> e <InlineArt kind="wave" /> cuidado.
           </p>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <section className="field field-sand numbers-field" aria-label="O portal em números">
+        <div className="wrap">
+          <p className="numbers">
+            <Link href="/mapa"><b>{places.length}</b> lugares</Link> reais para uma pausa, <Link href="/praticas-gratuitas"><b>{programs.length}</b> registros</Link> de onde praticar de graça, <Link href="/pausar-agora"><b>{practices.length}</b> práticas</Link> guiadas e <Link href="/pausas-energizantes"><b>{energizers.length}</b> pausas</Link> energizantes para o trabalho.
+          </p>
+        </div>
+      </section>
+
+      <section className="field field-sand" aria-labelledby="dump-t">
+        <div className="wrap dump">
+          <div className="dump-copy">
+            <Label n="03">Descarregar a mente</Label>
+            <h2 id="dump-t" className="mega-sm">
+              O que está ocupando sua <em>mente</em> agora?
+            </h2>
+            <p className="plain-lead">Escreva sem organizar, sem corrigir e sem se cobrar. Depois, se quiser, separe o que fazer agora, planejar, pedir ajuda ou deixar ir.</p>
+            <p className="plain-note">
+              <Icon name="lock" size={16} /> Nada é salvo por padrão. O texto não sai do seu navegador e não é analisado.
+            </p>
+            <Button variant="primary" icon="brain" href="/descarregar-a-mente">
+              Começar a escrever
+            </Button>
+          </div>
+          <ul className="notes" aria-hidden="true">
+            <li style={{ rotate: '-2deg' }}>Preparar a reunião de quinta <span>planejar</span></li>
+            <li style={{ rotate: '1.2deg', marginLeft: '8%' }}>Beber água <span>fazer agora</span></li>
+            <li style={{ rotate: '-1deg' }}>Confirmar dado com a secretaria <span>consultar</span></li>
+            <li className="notes-gone" style={{ rotate: '2deg', marginLeft: '14%' }}>Resolver tudo hoje <span>deixar ir</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="field field-sand" aria-labelledby="games-t">
+        <div className="wrap">
+          <Head id="games-t" n="04" over="Jogar e focar" title={<>Jogos para <em>desacelerar</em></>} href="/jogar-e-focar" link="Ver jogos" />
+          <IndexList
+            label="Jogos"
+            items={[
+              { title: 'Rio do Fôlego', sub: 'Siga o movimento lento da água: inspire na cheia, expire na vazante.', meta: 'Som desligado por padrão', href: '/jogar-e-focar/rio-do-folego', aside: '1–5 min' },
+              { title: 'Cinco Sentidos', sub: 'Um cartão por vez para voltar ao presente. Pule o que não fizer sentido.', meta: 'Privado, sem respostas guardadas', href: '/jogar-e-focar/cinco-sentidos', aside: '3 min' },
+              { title: 'Organize as Nuvens', sub: 'Mova pensamentos para Agora, Depois, Delegar ou Deixar ir.', meta: 'Teclado ou toque', href: '/jogar-e-focar/organize-as-nuvens', aside: '2–4 min' },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="map-band" aria-labelledby="map-t">
+        <MapArt />
+        <div className="wrap map-band-in">
+          <Label n="05">Mapa Desacelera(AÇÃO)</Label>
+          <h2 id="map-t" className="mega-sm">
+            Tempo, natureza, cultura e <em>respiro</em> perto de você
+          </h2>
+          <p className="plain-lead">{places.length} lugares em Manaus, Boa Vista e no interior do Amazonas, com mapa real e a fonte de cada informação.</p>
+          <p className="map-pick">
+            Por exemplo: <Link href={`/mapa/${place.slug}`}>{place.name}</Link>, {place.city} ({place.uf}).
+          </p>
+          <Button variant="primary" icon="map-pin" href="/mapa">
+            Abrir o mapa
+          </Button>
+        </div>
+      </section>
+
+      <section className="field field-sand" aria-labelledby="cont-t">
+        <div className="wrap">
+          <Head id="cont-t" n="06" over="Conteúdos" title={<>Para ler, ouvir e <em>guardar</em></>} href="/conteudos" link="Todos os conteúdos" />
+          <IndexList
+            label="Conteúdos em destaque"
+            items={featured.map((c) => ({ title: c.title, sub: c.excerpt, meta: `${c.category} · ${c.durationLabel}`, href: `/conteudos/${c.slug}`, aside: CONTENT_FORMATS[c.type] }))}
+          />
+        </div>
+      </section>
+
+      <section className="field field-sand" aria-labelledby="ag-t">
+        <div className="wrap">
+          <Head id="ag-t" n="07" over="Práticas gratuitas" title={<>Onde praticar <em>de graça</em></>} href="/praticas-gratuitas" link="Ver todas" />
+          <IndexList label="Práticas gratuitas em destaque" items={programItems} />
+        </div>
+      </section>
+
+      <section className="field field-deep" aria-labelledby="room-t">
+        <div className="wrap room">
+          <div>
+            <Label n="08">Sala de Bem-Estar</Label>
+            <h2 id="room-t" className="mega-sm">
+              Reserve um tempo e um espaço para <em>você</em>.
+            </h2>
+            <p className="plain-lead">Pausa silenciosa, meditação, descanso breve ou alongamento leve — em horários reservados.</p>
+            <div className="dz-controls" style={{ justifyContent: 'flex-start' }}>
+              <Button variant="primary" icon="calendar-days" href="/sala-de-bem-estar/agendar">
+                Agendar sala
+              </Button>
+              <Button variant="quiet" href="/sala-de-bem-estar#regras">
+                Ver regras de uso
+              </Button>
+            </div>
+          </div>
+          <HomeSlots />
+        </div>
+      </section>
     </>
   );
 }

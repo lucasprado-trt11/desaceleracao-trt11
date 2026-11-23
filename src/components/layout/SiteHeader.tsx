@@ -118,18 +118,22 @@ export function SiteHeader() {
           <Link href="/minha-area" className="dz-iconbtn dz-hide-narrow" aria-label="Minha área">
             <Icon name="user" size={20} />
           </Link>
-          <Button variant="secondary" size="sm" icon="armchair" className="dz-hide-narrow" href="/sala-de-bem-estar/agendar">
-            Agendar sala
-          </Button>
-          <Button variant="primary" size="sm" icon="wind" href="/pausar-agora">
-            Pausar agora
-          </Button>
-          <button type="button" className="dz-iconbtn dz-menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="nav-principal" onClick={() => setOpen(!open)}>
-            <Icon name={open ? 'x' : 'menu'} size={22} />
+          <Link href="/pausar-agora" className="header-cta">
+            Pausar agora <Icon name="arrow-right" size={16} />
+          </Link>
+          <button type="button" className="menu-trigger" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="nav-principal" onClick={() => setOpen(!open)}>
+            <span>{open ? 'Fechar' : 'Menu'}</span>
+            <Icon name={open ? 'x' : 'menu'} size={20} />
           </button>
         </div>
       </div>
-      <nav id="nav-principal" className={`dz-nav${open ? ' dz-nav-open' : ''}`} aria-label="Principal">
+      <nav id="nav-principal" className={`dz-nav${open ? ' dz-nav-open' : ''}`} aria-label="Principal" aria-hidden={!open}>
+        <div className="menu-top">
+          <span className="menu-label">Menu</span>
+          <button type="button" className="menu-close" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+            Fechar <Icon name="x" size={20} />
+          </button>
+        </div>
         <ul>
           {NAV.map(([label, href]) => (
             <li key={href}>

@@ -23,9 +23,16 @@
 | Sala de Bem-Estar | Simulação local (`BookingService`), marcada como demonstrativa | Requisito do briefing; dados institucionais pendentes |
 | Testes | Vitest + Testing Library + axe-core | Fluxos críticos, privacidade e a11y básica |
 
-## Redesign "Rio lento"
+## Redesign "Um dia no rio" (substitui o "Rio lento")
 
-Para reduzir o aspecto genérico de interface gerada, o visual foi redesenhado a partir de princípios (sem copiar layout, texto ou imagem) de três referências consultadas: **Grail** (Awwwards; só a ficha da galeria abriu, o site foi bloqueado: paleta de 2 cores, narrativa por rolagem, rodapé como peça de design), **CALM yoga** e **Popcorn Reviews** (Dribbble; vistos no navegador). Decisões: capítulos editoriais numerados em vez de cartões-em-caixas; título gigante em serifa com ênfase em itálico; números grandes como protagonistas (contagens reais calculadas dos dados); necessidades em grade bento; cartões de prática inclinados em leque com a duração como numeral; recortes orgânicos (arco, pétala); ilustração própria em SVG (`HeroArt`: sol, anéis de respiração e água em camadas); grão sutil; capítulo escuro "Pausa do dia"; rodapé com a marca gigante. Tudo por tokens de cor, então vale para os temas claro, escuro e alto contraste, e as animações respeitam "reduzir movimento". Estilos em `src/styles/refresh.css`. Não foi testado com pessoas usuárias.
+A primeira versão do redesenho ainda era feita de blocos (bento, cartões, pílulas, pastéis) e continuava com cara de interface gerada. A segunda parte de uma exploração mais funda das referências: **Grail** (Awwwards; só a ficha da galeria abriu, o site foi bloqueado e uma segunda tentativa por agente falhou com conexão recusada: 2 cores, #182124 e #f2f0f0, narrativa por rolagem, 3D/WebGL, preloader, rodapé como peça de design), **CALM yoga** (imagem completa do shot: tipografia como layout, imagem inclinada encaixada na frase, campos de cor de ponta a ponta, notas soltas) e **Popcorn Reviews** (serifa, degradê suave, frase e número como protagonistas).
+
+Decisões (sem copiar layout, texto ou imagem):
+- **Sem caixas:** superfícies só **sand** e **azul-profundo**, um acento (rio) e o sol dourado; cartões viram colunas com linha fina; listas viram **índices editoriais** (numeral, título grande, seta); campos de formulário só com sublinhado; formas retas (`--radius-*` reduzidos), com recortes redondos só onde há intenção.
+- **Tipografia como layout:** título gigante (até ~10rem), frases enormes com ênfase em itálico, números em frase corrida, e uma **imagem ilustrada encaixada dentro do manifesto**.
+- **UX:** a escolha da necessidade é uma **frase interativa** ("Hoje estou sem tempo, ansioso(a)…"), não quatro cartões; **menu em tela cheia** com links numerados; letreiro lento com as assinaturas do portal; faixa do mapa de ponta a ponta; a respiração da "Pausa do dia" direto sobre o azul.
+- **Movimento:** o sol sobe com a rolagem (CSS `animation-timeline`, onde há suporte), a água ondula e os anéis respiram; tudo para com "reduzir animações".
+- Estilos em `src/styles/refresh.css`, só com tokens de cor (temas claro, escuro e alto contraste). Conferido em 18 telas a 375 px (sem rolagem lateral) e nos três temas. Não foi testado com pessoas usuárias.
 
 ## Referência: app SAMia
 
