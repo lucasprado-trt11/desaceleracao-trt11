@@ -7,9 +7,16 @@ import { PracticeCard } from '@/components/ui/cards';
 import { EmptyState } from '@/components/ui/primitives';
 
 /** Seção "Quanto tempo você tem?" da home. */
+const fmt = (sec: number) => (sec < 60 ? `${sec} s` : `${sec / 60} min`);
+
 export function DurationBrowser() {
   const [duration, setDuration] = useState<string | null>('1 min');
+  const bucket = DURATION_BUCKETS.find((b) => b.label === duration);
   const list = filterPractices(practices, { duration }).slice(0, 3);
+  const labelFor = (d: number[], fallback: string) => {
+    const hit = bucket ? d.find((x) => x >= bucket.min && x <= bucket.max) : undefined;
+    return hit ? fmt(hit) : fallback;
+  };
   return (
     <>
       <div style={{ marginBottom: 32 }}>
@@ -22,7 +29,7 @@ export function DurationBrowser() {
               key={p.id}
               id={p.id}
               title={p.title}
-              duration={p.durationLabel}
+              duration={labelFor(p.durations, p.durationLabel)}
               category={p.category}
               goal={p.shortDescription}
               contexts={p.contexts.slice(0, 2).map((c) => CONTEXT_SHORT[c])}

@@ -28,12 +28,9 @@ export function PracticeCard({ id, title, duration, category, goal, contexts, ic
   return (
     <article className="dz-card dz-practice">
       <div className="dz-practice-top">
+        <span className="dz-practice-num" aria-label={`Duração: ${duration}`}>{duration}</span>
         <span className={`dz-practice-icon dz-tone-${tone}`}>
-          <Icon name={icon} size={26} />
-        </span>
-        <span className="dz-duration">
-          <Icon name="clock" size={16} />
-          {duration}
+          <Icon name={icon} size={22} />
         </span>
       </div>
       {category ? <p className="dz-overline dz-muted">{category}</p> : null}

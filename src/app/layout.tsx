@@ -8,6 +8,7 @@ import { PREFS_BOOT_SCRIPT, PreferencesProvider } from '@/lib/preferences';
 import '@/styles/tokens.css';
 import '@/styles/components.css';
 import '@/styles/pages.css';
+import '@/styles/refresh.css';
 
 export const metadata: Metadata = {
   title: { default: 'Desacelera(AÇÃO) · TRT11', template: '%s · Desacelera(AÇÃO)' },

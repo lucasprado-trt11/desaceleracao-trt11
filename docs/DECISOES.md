@@ -23,6 +23,10 @@
 | Sala de Bem-Estar | Simulação local (`BookingService`), marcada como demonstrativa | Requisito do briefing; dados institucionais pendentes |
 | Testes | Vitest + Testing Library + axe-core | Fluxos críticos, privacidade e a11y básica |
 
+## Redesign "Rio lento"
+
+Para reduzir o aspecto genérico de interface gerada, o visual foi redesenhado a partir de princípios (sem copiar layout, texto ou imagem) de três referências consultadas: **Grail** (Awwwards; só a ficha da galeria abriu, o site foi bloqueado: paleta de 2 cores, narrativa por rolagem, rodapé como peça de design), **CALM yoga** e **Popcorn Reviews** (Dribbble; vistos no navegador). Decisões: capítulos editoriais numerados em vez de cartões-em-caixas; título gigante em serifa com ênfase em itálico; números grandes como protagonistas (contagens reais calculadas dos dados); necessidades em grade bento; cartões de prática inclinados em leque com a duração como numeral; recortes orgânicos (arco, pétala); ilustração própria em SVG (`HeroArt`: sol, anéis de respiração e água em camadas); grão sutil; capítulo escuro "Pausa do dia"; rodapé com a marca gigante. Tudo por tokens de cor, então vale para os temas claro, escuro e alto contraste, e as animações respeitam "reduzir movimento". Estilos em `src/styles/refresh.css`. Não foi testado com pessoas usuárias.
+
 ## Referência: app SAMia
 
 Explorei as telas públicas do app SAMia (samia.app.br) como modelo de estrutura. O que ele mostra sobre desacelerar: Respiração Quadrada, Respiração 4-7-8 e uma jornada de Desconexão Digital; as categorias Meditação e Cognitivo estavam vazias e não havia jogos visíveis. **Nenhum texto, áudio ou imagem deles foi copiado.** Acrescentei ao portal, com texto próprio, a prática Respiração 4-7-8 (com áudio) e o conteúdo "Pausas das telas". A Respiração Quadrada, os jogos e as meditações de chegada e de encerramento já existiam.

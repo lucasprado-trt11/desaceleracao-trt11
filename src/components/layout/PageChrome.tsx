@@ -18,12 +18,13 @@ export function PageHead({ over, overColor, title, lead, children }: { over?: st
   );
 }
 
-/** Cabeçalho de seção da home e das listas. */
-export function SectionHead({ over, title, sub, link, href, id, overColor }: { over: string; title: string; sub?: string; link?: string; href?: string; id?: string; overColor?: string }) {
+/** Cabeçalho de seção. Com `n`, vira um capítulo numerado ("01 — Pausar agora"). */
+export function SectionHead({ over, title, sub, link, href, id, overColor, n }: { over: string; title: string; sub?: string; link?: string; href?: string; id?: string; overColor?: string; n?: string }) {
   return (
     <div className="pg-head">
       <div>
         <p className="pg-over" style={overColor ? { color: overColor } : undefined}>
+          {n ? <span className="pg-idx">{n}</span> : null}
           {over}
         </p>
         <h2 id={id} className="pg-h2">

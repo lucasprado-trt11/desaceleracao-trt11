@@ -23,8 +23,8 @@ export function DayPause() {
   return (
     <div className="pg-band hm-day">
       <div className="hm-day-copy">
-        <p className="pg-over" style={{ color: 'var(--forest)' }}>
-          Pausa do dia
+        <p className="pg-over day-over">
+          <span className="pg-idx">01</span>Pausa do dia
         </p>
         <h2 id="day-t" className="pg-h2">
           {practice.title}

@@ -31,6 +31,9 @@ export function SiteFooter() {
           <Icon name="heart" size={16} /> Os conteúdos deste portal não substituem atendimento médico, psicológico ou de emergência. Se precisar, procure apoio pelos canais adequados.
         </p>
       </div>
+      <p className="dz-footer-big" aria-hidden="true">
+        Desacelera(AÇÃO)
+      </p>
     </footer>
   );
 }

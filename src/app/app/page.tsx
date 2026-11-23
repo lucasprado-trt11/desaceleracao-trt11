@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AppWelcome } from '@/components/app/AppWelcome';
+import { HeroArt } from '@/components/layout/HeroArt';
 import { Greeting } from '@/components/app/Greeting';
 import { PlaceCard } from '@/components/map/PlaceCard';
 import { DayPause } from '@/components/practices/DayPause';
@@ -25,6 +26,9 @@ export default function AppHome() {
   return (
     <div className="app-home">
       <AppWelcome />
+      <div className="app-arch" aria-hidden="true">
+        <HeroArt />
+      </div>
       <header className="app-hello">
         <p className="app-hello-greet">
           <Greeting />.
