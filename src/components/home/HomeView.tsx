@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { HomeMotion } from '@/components/home/HomeMotion';
+import { PhoneDemo } from '@/components/home/PhoneDemo';
 import { RoomSlots } from '@/components/home/RoomSlots';
 import { Tile, TileWide, type TileKind } from '@/components/home/Tiles';
 import { EDITORIAS_HOME } from '@/data/contents';
@@ -104,21 +105,7 @@ export function HomeView() {
         <p className="ghost" aria-hidden="true">
           01:45
         </p>
-        <div className="phone" aria-hidden="true">
-          <div className="phone-screen">
-            <p className="phone-k">Respiração 4–6</p>
-            <div className="orb">
-              <span className="orb-ring" />
-              <span className="orb-fill" />
-              <span className="orb-word">Expire</span>
-            </div>
-            <p className="phone-s">Devagar, contando até seis.</p>
-            <div className="phone-btns">
-              <span className="phone-b1">Pausar</span>
-              <span className="phone-b2">Encerrar</span>
-            </div>
-          </div>
-        </div>
+        <PhoneDemo />
         <div className="c2-notes">
           <p>Escolha o formato que couber no momento: texto, animação ou áudio. Tudo funciona em silêncio.</p>
           <p>Ao terminar: “Você fez uma pausa. Retome quando estiver pronto(a).” Sem pontos, sem sequência.</p>
