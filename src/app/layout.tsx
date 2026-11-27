@@ -4,6 +4,7 @@ import { AppRegister } from '@/components/app/AppRegister';
 import { FloatingCta } from '@/components/home/FloatingCta';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { withBase } from '@/lib/base';
 import { PREFS_BOOT_SCRIPT, PreferencesProvider } from '@/lib/preferences';
 import '@/styles/tokens.css';
 import '@/styles/components.css';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description: 'Portal de bem-estar digital do TRT11: pausas guiadas, descarregar a mente, jogos, mapa, conteúdos, agenda e Sala de Bem-Estar. Seu tempo também importa.',
   applicationName: 'Desacelera(AÇÃO)',
   appleWebApp: { capable: true, title: 'Desacelera', statusBarStyle: 'default' },
-  icons: { icon: '/pwa-icon/192', apple: '/pwa-icon/180' },
+  icons: { icon: withBase('/pwa-icon/192.png'), apple: withBase('/pwa-icon/180.png') },
 };
 
 export const viewport: Viewport = {

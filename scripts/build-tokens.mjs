@@ -25,7 +25,7 @@ for (const fam of ['spacing', 'radius', 'layout'])
   for (const tk of t[fam].tokens) shared.push(`  --${tk.name}: ${tk.value};`);
 
 const fontFace = t.type.fonts
-  .map((f) => `@font-face {\n  font-family: "${f.family}";\n  src: url("/${f.file.replace('fonts/', 'fonts/')}") format("woff2");\n  font-weight: ${f.weight};\n  font-style: ${f.style};\n  font-display: swap;\n}`)
+  .map((f) => `@font-face {\n  font-family: "${f.family}";\n  src: url("${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/${f.file}") format("woff2");\n  font-weight: ${f.weight};\n  font-style: ${f.style};\n  font-display: swap;\n}`)
   .join('\n');
 
 let css = `/* GERADO por scripts/build-tokens.mjs a partir de src/design/tokens.json — não edite. */\n${fontFace}\n\n`;

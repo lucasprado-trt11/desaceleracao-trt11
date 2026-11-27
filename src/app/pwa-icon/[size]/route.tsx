@@ -3,12 +3,12 @@ import { ImageResponse } from 'next/og';
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {
-  return [{ size: '192' }, { size: '512' }, { size: '180' }];
+  return [{ size: '192.png' }, { size: '512.png' }, { size: '180.png' }];
 }
 
 /** Ícone do app: ondas de rio e um ponto de luz sobre o azul institucional. */
 export async function GET(_req: Request, { params }: { params: Promise<{ size: string }> }) {
-  const px = Number((await params).size) || 512;
+  const px = parseInt((await params).size, 10) || 512;
   const s = px;
   return new ImageResponse(
     (

@@ -80,3 +80,16 @@ docs/             decisões, acessibilidade, integrações e pendências institu
 ## Limitações
 
 Sem autenticação, banco, e-mail ou formulário de contato (o canal oficial não foi informado). Sem vídeos. O mapa depende do Google Maps e não foi possível verificar visualmente o carregamento do quadro em todos os navegadores. Ver [`docs/DECISOES.md`](docs/DECISOES.md) e [`docs/VALIDACAO-INSTITUCIONAL.md`](docs/VALIDACAO-INSTITUCIONAL.md).
+
+## Publicação no GitHub Pages
+
+O site é exportado como arquivos estáticos (áudios, fontes e todas as páginas) e publicado por `.github/workflows/pages.yml` a cada push na `main`.
+
+1. Crie o repositório `desaceleracao-trt11` no GitHub e envie o código:
+   `git remote add origin https://github.com/lucasprado-trt11/desaceleracao-trt11.git` e `git push -u origin main`.
+2. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Aguarde a aba **Actions** terminar. O endereço será `https://lucasprado-trt11.github.io/desaceleracao-trt11/`.
+
+O subcaminho vem do nome do repositório (`NEXT_PUBLIC_BASE_PATH`). Para testar a exportação localmente, no PowerShell:
+`$env:NEXT_EXPORT='1'; $env:NEXT_PUBLIC_BASE_PATH='/desaceleracao-trt11'; npm run build` (a pasta `out/` é o site pronto). Depois rode `npm run tokens` sem as variáveis para restaurar as fontes locais.
+Limites do GitHub Pages: site de até 1 GB e cerca de 100 GB de banda por mês. Os 38 MB de áudio cabem com folga.

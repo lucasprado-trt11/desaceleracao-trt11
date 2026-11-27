@@ -1,4 +1,5 @@
 import { Icon } from '@/components/ui/Icon';
+import { withBase } from '@/lib/base';
 
 /**
  * Player de narração (arquivo MP3 real, gerado por scripts/synthesize-audio.ps1).
@@ -19,5 +20,5 @@ export function AudioPlayer({ src, label }: { src: string; label: string }) {
 }
 
 /** Nome do arquivo de áudio de uma prática, quando ela oferece áudio. */
-export const practiceAudioSrc = (slug: string, seconds: number) => `/audio/${slug}-${seconds}.mp3`;
-export const contentAudioSrc = (slug: string) => `/audio/conteudo-${slug}.mp3`;
+export const practiceAudioSrc = (slug: string, seconds: number) => withBase(`/audio/${slug}-${seconds}.mp3`);
+export const contentAudioSrc = (slug: string) => withBase(`/audio/conteudo-${slug}.mp3`);
