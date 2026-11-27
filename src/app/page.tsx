@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import { HomeSlots } from '@/components/booking/HomeSlots';
 import { IndexList } from '@/components/layout/IndexList';
 import { Marquee } from '@/components/layout/Marquee';
-import { RiverScene } from '@/components/layout/RiverScene';
+import { HomeMotion } from '@/components/home/HomeMotion';
+import { Tile } from '@/components/home/Tiles';
 import { Sentence } from '@/components/layout/Sentence';
 import { DayPause } from '@/components/practices/DayPause';
 import { PracticeIndex } from '@/components/practices/PracticeIndex';
@@ -89,14 +90,59 @@ export default function Home() {
 
   return (
     <>
-      <section className="s-hero" aria-labelledby="hero-t">
-        <RiverScene />
-        <div className="wrap s-hero-in">
-          <p className="kicker">Seu tempo também importa</p>
-          <h1 id="hero-t" className="mega">
-            Como está o seu <em>ritmo</em> hoje?
-          </h1>
-          <p className="s-hero-lead">Escolha um momento para respirar, organizar a mente, recuperar o foco ou encontrar um lugar para desacelerar.</p>
+      <HomeMotion />
+      <section className="s-night" aria-labelledby="hero-t">
+        <span className="night-ghost" aria-hidden="true">
+          01:45
+        </span>
+        <div className="wrap night-in">
+          <div className="night-copy">
+            <p className="night-chap">
+              <span>01</span> Pausar agora
+            </p>
+            <h1 id="hero-t" className="night-h1">
+              Seu tempo também importa
+            </h1>
+            <p className="night-lead">Escolha um momento para respirar, organizar a mente, recuperar o foco ou encontrar um lugar para desacelerar.</p>
+            <div className="night-cta">
+              <Button variant="primary" icon="play" href="/pausar-agora">
+                Pausar agora
+              </Button>
+              <Link href="/mapa" className="night-link">
+                Ver o mapa <Icon name="arrow-right" size={18} />
+              </Link>
+            </div>
+          </div>
+          <div className="night-scene" data-scene data-spread aria-hidden="true">
+            <Tile kind="agua" className="t1" />
+            <Tile kind="aneis" className="t2" />
+            <Tile kind="pedras" className="t3" />
+            <Tile kind="pontos" className="t4" />
+            <Tile kind="horizonte" className="t5" />
+            {practices.slice(0, 3).map((p, i) => (
+              <span key={p.id} className={`pcard pc${i + 1}`}>
+                <b>{p.durationLabel}</b>
+                {p.title}
+              </span>
+            ))}
+          </div>
+        </div>
+        <p className="night-hint" aria-hidden="true">
+          Role para avançar
+        </p>
+      </section>
+
+      <section className="sheet" data-rise aria-label="Escolha uma pausa pelo tempo que você tem">
+        <div className="wrap">
+          <div className="sheet-chips" role="list" aria-label="Explore por editoria">
+            {[['Pausar agora', '/pausar-agora'], ['Descarregar a mente', '/descarregar-a-mente'], ['Jogar e focar', '/jogar-e-focar'], ['Mapa', '/mapa'], ['Conteúdos', '/conteudos'], ['Agenda', '/agenda']].map(([t, h]) => (
+              <Link key={h} href={h} role="listitem" className="chip-link">
+                {t}
+              </Link>
+            ))}
+          </div>
+          <Head id="dur-t" n="01" over="Pausar agora" title={<>Quanto tempo <em>você</em> tem?</>} href="/pausar-agora" link="Ver todas as práticas" />
+          <PracticeIndex />
         </div>
       </section>
 
@@ -114,13 +160,6 @@ export default function Home() {
       <section className="field field-deep" aria-labelledby="day-t">
         <div className="wrap">
           <DayPause />
-        </div>
-      </section>
-
-      <section className="field field-sand" aria-labelledby="dur-t">
-        <div className="wrap">
-          <Head id="dur-t" n="02" over="Pausar agora" title={<>Quanto tempo <em>você</em> tem?</>} href="/pausar-agora" link="Ver todas as práticas" />
-          <PracticeIndex />
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AppRegister } from '@/components/app/AppRegister';
+import { FloatingCta } from '@/components/home/FloatingCta';
 import { BottomTabs } from '@/components/layout/BottomTabs';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -9,6 +10,7 @@ import '@/styles/tokens.css';
 import '@/styles/components.css';
 import '@/styles/pages.css';
 import '@/styles/refresh.css';
+import '@/styles/grail.css';
 
 export const metadata: Metadata = {
   title: { default: 'Desacelera(AÇÃO) · TRT11', template: '%s · Desacelera(AÇÃO)' },
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <SiteFooter />
+          <FloatingCta />
           <BottomTabs />
           <AppRegister />
         </PreferencesProvider>

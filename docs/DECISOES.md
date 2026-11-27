@@ -53,3 +53,10 @@ Os textos das práticas e dos 12 conteúdos foram escritos para o projeto com pa
 - Sem vídeos. Áudio em voz neural sintética com música de fundo (não foi avaliado de ouvido por mim).
 - Sem auditoria com leitores de tela nem teste com pessoas usuárias.
 - Os registros CNES confirmam o serviço de PICS na unidade, não a modalidade, o dia nem o horário (a planilha e o site dizem isso).
+
+## Direção "Grail" (início)
+
+- Início reescrito conforme o canvas "Direção Grail": hero noturno com título em caixa-alta, peças ilustradas (água, anéis, pedras, pontos, horizonte) e cartões de práticas reais flutuando em 3D, inclinação pelo ponteiro (até 6°), numeral fantasma "01:45", folha de areia que sobe com o índice de práticas, chips de editoria e botão fixo "Pausar agora".
+- Movimento em `HomeMotion` (ponteiro e rolagem via variáveis CSS); desligado por "reduzir movimento" (sistema e botão do portal). Nada depende de animação para entender o conteúdo.
+- Estilos em `src/styles/grail.css` (carregado depois de `refresh.css`). No modo app/mobile o cabeçalho continua claro e o botão fixo some (a aba "Pausar" cumpre o papel).
+- Pendente: aplicar a mesma linguagem ao `/app` e às páginas internas.
