@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { PageHead } from '@/components/layout/PageChrome';
-import { Notice } from '@/components/ui/primitives';
 
 export const metadata: Metadata = { title: 'Sobre' };
 
@@ -36,9 +35,6 @@ export default function Sobre() {
           <li>Não envia o que você escreve a serviços externos nem usa inteligência artificial sobre os seus textos.</li>
         </ul>
       </div>
-      <Notice tone="warning" title="O que é real e o que ainda é simulação">
-        Os 124 lugares do mapa e os 95 registros de práticas gratuitas vêm de duas planilhas de pesquisa com fonte e status de verificação em cada linha. A Sala de Bem-Estar (locais, horários e regras) ainda é uma simulação, porque o TRT11 não informou esses dados. Marca oficial, canal de contato e revisão de conteúdos de saúde também dependem de validação institucional (<code>docs/VALIDACAO-INSTITUCIONAL.md</code>).
-      </Notice>
       <section className="pg-prose" aria-labelledby="leit">
         <h2 id="leit">Leituras que inspiraram os textos</h2>
         <p>Os textos de exemplo foram escritos com palavras próprias, a partir de ideias presentes nestas leituras sobre slow living e desconexão saudável do trabalho:</p>

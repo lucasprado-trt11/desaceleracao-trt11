@@ -33,7 +33,6 @@ const GROUPS: { title: string; items: { href: string; icon: string; label: strin
       { href: '/privacidade', icon: 'lock', label: 'Privacidade', hint: 'Apague seus dados quando quiser' },
       { href: '/acessibilidade', icon: 'accessibility', label: 'Acessibilidade', hint: 'Recursos e atalhos' },
       { href: '/sobre', icon: 'info', label: 'Sobre', hint: 'O que é o Desacelera(AÇÃO)' },
-      { href: '/contato', icon: 'mail', label: 'Contato', hint: 'Canal oficial' },
     ],
   },
 ];

@@ -22,11 +22,10 @@ const NEEDS_NAV: { label: string; href: string; main?: boolean }[] = [
   { label: 'Quero me cuidar', href: '/conteudos?editoria=Corpo%20presente' },
 ];
 
-function Corners({ left, n }: { left: string; n: string }) {
+function Corners({ left }: { left: string }) {
   return (
     <div className="corners">
       <span>{left}</span>
-      <span>Capítulo {n}</span>
     </div>
   );
 }
@@ -79,7 +78,7 @@ export function HomeView() {
 
       {/* CAPÍTULO 01 */}
       <section className="g-c1" aria-labelledby="h-c1">
-        <Corners left="Sobre o ritmo" n="01" />
+        <Corners left="Sobre o ritmo" />
         <h2 id="h-c1" className="g-h2 g-h2-96">
           Tudo urgente. Nada respira.
         </h2>
@@ -96,7 +95,7 @@ export function HomeView() {
       <section className="g-c2" aria-labelledby="h-c2">
         <span className="blob blob-a" aria-hidden="true" />
         <span className="blob blob-b" aria-hidden="true" />
-        <Corners left="Pausar agora" n="02" />
+        <Corners left="Pausar agora" />
         <h2 id="h-c2" className="g-h2 g-h2-104">
           Pausa iniciada.
           <br />
@@ -115,7 +114,7 @@ export function HomeView() {
       {/* CAPÍTULO 03: a folha de areia sobe */}
       <section className="g-c3" aria-labelledby="h-c3">
         <div className="sheet" data-rise>
-          <Corners left="Pausas por duração" n="03" />
+          <Corners left="Pausas por duração" />
           <h2 id="h-c3" className="g-h2 g-h2-88 g-navy">
             Começa com 30 segundos. Cresce se você quiser.
           </h2>
@@ -147,7 +146,7 @@ export function HomeView() {
 
       {/* CAPÍTULO 04 */}
       <section id="salas" className="g-c4" aria-labelledby="h-c4">
-        <Corners left="Território e espaço" n="04" />
+        <Corners left="Território e espaço" />
         <h2 id="h-c4" className="g-h2 g-h2-88 g-navy">
           Um lugar para pausar. Perto de você.
         </h2>
@@ -185,7 +184,7 @@ export function HomeView() {
 
       {/* CAPÍTULO 05 */}
       <section className="g-c5" aria-labelledby="h-c5">
-        <Corners left="Conteúdos" n="05" />
+        <Corners left="Conteúdos" />
         <div className="c5-tiles" aria-hidden="true" data-spread>
           <Tile kind="agua" className="ct ct-1 float1" />
           <Tile kind="aneis" className="ct ct-2 float2" />

@@ -4,7 +4,6 @@ const LINKS: [string, string][] = [
   ['Sobre', '/sobre'],
   ['Acessibilidade', '/acessibilidade'],
   ['Privacidade', '/privacidade'],
-  ['Contato', '/contato'],
 ];
 
 export function SiteFooter() {

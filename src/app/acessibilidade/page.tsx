@@ -1,8 +1,6 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PageHead } from '@/components/layout/PageChrome';
 import { AccessibilityMenu } from '@/components/layout/AccessibilityMenu';
-import { Notice } from '@/components/ui/primitives';
 
 export const metadata: Metadata = { title: 'Acessibilidade' };
 
@@ -37,9 +35,6 @@ export default function Acessibilidade() {
             <li>O mapa é do Google Maps, incorporado depois da sua autorização; cada lugar também tem ficha em texto e link para abrir o mapa em outra aba.</li>
             <li>Ainda não houve validação com pessoas usuárias nem auditoria completa com leitores de tela.</li>
           </ul>
-          <Notice tone="info" title="Encontrou uma barreira?">
-            Conte pelo <Link className="dz-link" href="/contato">formulário de contato</Link>. Descreva a página, o que tentou fazer e a tecnologia assistiva que usa.
-          </Notice>
         </div>
         <div>
           <p className="dz-label" style={{ marginBottom: 12 }}>Ajuste agora</p>

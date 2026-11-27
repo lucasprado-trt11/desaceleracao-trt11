@@ -17,7 +17,7 @@ export function PageHead({ over, title, lead, children }: { over?: string; title
   );
 }
 
-/** Cabeçalho de seção. Com `n`, vira um capítulo numerado ("01 — Pausar agora"). */
+/** Cabeçalho de seção. Com `n`, mostra um índice ao lado do sobretítulo. */
 export function SectionHead({ over, title, sub, link, href, id, overColor, n }: { over: string; title: string; sub?: string; link?: string; href?: string; id?: string; overColor?: string; n?: string }) {
   return (
     <div className="pg-head">
