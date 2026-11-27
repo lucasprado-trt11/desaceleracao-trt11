@@ -11,7 +11,6 @@ export default function PraticasGratuitas() {
     <div className="pg-wrap pg-page">
       <PageHead
         over="Práticas gratuitas"
-        overColor="var(--river)"
         title="Onde praticar de graça em Manaus, Boa Vista e no interior"
         lead={`${programs.length} registros: ${namedPrograms.length} programas e ações citados pelas fontes e ${programs.length - namedPrograms.length} unidades do SUS com serviço de práticas integrativas (PICS) cadastrado no CNES.`}
       />

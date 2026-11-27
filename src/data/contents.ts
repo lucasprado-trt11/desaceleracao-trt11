@@ -13,6 +13,9 @@ export const EDITORIAS: Editoria[] = [
   'Biblioteca',
 ];
 
+/** As cinco editorias do capítulo 05 do início. */
+export const EDITORIAS_HOME: Editoria[] = EDITORIAS.slice(0, 5);
+
 export const CONTENT_FORMATS: Record<ContentItem['type'], string> = {
   article: 'Artigo',
   video: 'Vídeo',

@@ -11,7 +11,6 @@ export default function Agenda() {
     <div className="pg-wrap pg-page">
       <PageHead
         over="Agenda"
-        overColor="var(--terra-ink)"
         title="Programas, grupos e ações públicas"
         lead="Só aparece aqui o que as fontes documentam. Não há datas inventadas: para cada item, veja como acompanhar o calendário e o status de verificação."
       />

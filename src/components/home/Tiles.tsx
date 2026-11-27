@@ -56,6 +56,7 @@ function Art({ kind }: { kind: TileKind }) {
   }
 }
 
+/** Peça quadrada decorativa. A posição e a rotação vêm de classes e variáveis CSS. */
 export function Tile({ kind, className, style }: { kind: TileKind; className?: string; style?: CSSProperties }) {
   return (
     <div className={['tile', className].filter(Boolean).join(' ')} style={style}>
@@ -66,11 +67,11 @@ export function Tile({ kind, className, style }: { kind: TileKind; className?: s
   );
 }
 
-/** Faixa larga (índice de práticas): a mesma peça esticada. */
+/** Faixa larga (linhas do índice de pausas): a mesma peça esticada. */
 export function TileWide({ kind }: { kind: TileKind }) {
   return (
-    <div className="tile tile-wide">
-      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+    <div className="tile tile-wide" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false" preserveAspectRatio="xMidYMid slice">
         <Art kind={kind} />
       </svg>
     </div>

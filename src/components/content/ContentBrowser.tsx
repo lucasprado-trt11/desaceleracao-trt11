@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { CONTENT_FORMATS, EDITORIAS, contents, filterContents, sortContents, type ContentSort } from '@/data/contents';
 import { NEEDS } from '@/data/practices';
@@ -19,7 +20,8 @@ const PAGE = 6;
 export function ContentBrowser() {
   const [query, setQuery] = useState('');
   const [format, setFormat] = useState<string | null>(null);
-  const [editoria, setEditoria] = useState<string | null>(null);
+  const fromUrl = useSearchParams().get('editoria');
+  const [editoria, setEditoria] = useState<string | null>(fromUrl && EDITORIAS.includes(fromUrl as (typeof EDITORIAS)[number]) ? fromUrl : null);
   const [duration, setDuration] = useState<string | null>(null);
   const [need, setNeed] = useState<string | null>(null);
   const [sort, setSort] = useState<ContentSort>('recentes');

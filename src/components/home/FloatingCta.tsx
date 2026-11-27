@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-/** "Pausar agora" fixo em todos os capítulos. Some nas telas de prática (a pausa já está em curso) e no modo app (a aba cumpre o papel). */
+/** "Pausar agora" fixo, centralizado no rodapé da tela, em todos os capítulos. Some onde a pausa já está em curso. */
 export function FloatingCta() {
   const path = usePathname() ?? '/';
   if (path.startsWith('/pausar-agora') || path.startsWith('/jogar-e-focar')) return null;

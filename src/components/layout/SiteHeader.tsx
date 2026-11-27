@@ -108,6 +108,7 @@ export function SiteHeader() {
         <Link href={"/"} className="dz-header-brand" aria-label="Desacelera(AÇÃO), início">
           <Wordmark showOrg />
         </Link>
+        <p className="header-tag">Pausas de 30 segundos a 15 minutos. Nada é cobrado, nada é medido.</p>
         <div className="dz-header-tools">
           <button type="button" className="dz-iconbtn dz-hide-xs" aria-label="Buscar" onClick={() => setSearch(true)}>
             <Icon name="search" size={20} />
@@ -118,8 +119,8 @@ export function SiteHeader() {
           <Link href="/minha-area" className="dz-iconbtn dz-hide-narrow" aria-label="Minha área">
             <Icon name="user" size={20} />
           </Link>
-          <Link href="/pausar-agora" className="header-cta">
-            Pausar agora <Icon name="arrow-right" size={16} />
+          <Link href="/sala-de-bem-estar/agendar" className="header-cta">
+            Agendar sala
           </Link>
           <button type="button" className="menu-trigger" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="nav-principal" onClick={() => setOpen(!open)}>
             <span>{open ? 'Fechar' : 'Menu'}</span>
@@ -145,6 +146,11 @@ export function SiteHeader() {
           <li className="dz-nav-extra dz-nav-xs">
             <button type="button" className="dz-nav-link dz-nav-btn" onClick={() => { setOpen(false); setSearch(true); }}>
               Buscar
+            </button>
+          </li>
+          <li className="dz-nav-extra dz-nav-xs">
+            <button type="button" className="dz-nav-link dz-nav-btn" onClick={() => { setOpen(false); setA11y(true); }}>
+              Acessibilidade
             </button>
           </li>
           <li className="dz-nav-extra">

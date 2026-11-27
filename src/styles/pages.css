@@ -294,7 +294,6 @@ main:focus { outline: none; }
    MODO APP (celular): barra de abas inferior, topo compacto, sem rodapé
    Ativo em telas estreitas e quando o app está instalado (standalone).
    ===================================================================== */
-.app-tabs { display: none; }
 .app-back { display: none; }
 
 .app-home { max-width: 560px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); display: flex; flex-direction: column; gap: var(--space-8); }
@@ -340,27 +339,7 @@ main:focus { outline: none; }
 .app-sheet-list .dz-icon { color: var(--river); margin-top: 3px; }
 
 @media (max-width: 720px), (display-mode: standalone) {
-  /* o app não usa a navegação do site */
-  .dz-nav, .dz-menu-btn, .dz-hide-narrow, .dz-hide-xs, .dz-footer { display: none !important; }
-  .dz-header { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); }
-  .dz-header-bar { min-height: 56px; }
-  .app-back { display: inline-flex; margin-left: -8px; }
-  .dz-wm-org { display: none; }
-  .dz-header-tools .dz-btn-primary { display: none; }
-  .dz-header-tools::before { content: none; }
-  .dz-header-tools .dz-hide-xs { display: inline-flex !important; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .app-tabs { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--cream); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  [data-theme="contraste"] .app-tabs { border-top: 2px solid var(--ink); }
-  .app-tabs ul { list-style: none; margin: 0 auto; padding: 6px 4px 6px; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 560px; }
-  .app-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; padding: 2px 0; color: var(--ink-muted); text-decoration: none; font-size: .75rem; font-weight: 500; }
-  .app-tab-label { font-size: .75rem; line-height: 1rem; }
-  .app-tab-pill { display: grid; place-items: center; width: 56px; height: 32px; border-radius: var(--radius-full); transition: background-color .2s ease; }
-  .app-tab[aria-current="page"] { color: var(--primary); font-weight: 700; }
-  .app-tab[aria-current="page"] .app-tab-pill { background: var(--primary-light); }
-  [data-theme="contraste"] .app-tab[aria-current="page"] .app-tab-pill { background: var(--ink); color: var(--on-primary); }
   .dz-skip { top: -80px; }
-  .pg-pagehead { padding-top: var(--space-6); }
   .pg-page, .bd, .rm { padding-bottom: var(--space-8); }
   .mp-sticky { position: static; }
   .app-sheet { max-width: none; }

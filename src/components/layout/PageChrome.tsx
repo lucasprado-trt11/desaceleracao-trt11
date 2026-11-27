@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';
 
 /** Cabeçalho padrão de páginas internas: sobretítulo, H1 e texto de apoio. */
-export function PageHead({ over, overColor, title, lead, children }: { over?: string; overColor?: string; title: string; lead?: string; children?: ReactNode }) {
+export function PageHead({ over, title, lead, children }: { over?: string; title: string; lead?: string; children?: ReactNode }) {
   return (
     <div className="pg-pagehead">
-      {over ? (
-        <p className="pg-over" style={overColor ? { color: overColor } : undefined}>
-          {over}
-        </p>
-      ) : null}
+      <div className="corners">
+        <span>{over ?? ''}</span>
+        <span>Desacelera(AÇÃO)</span>
+      </div>
       <h1 className="pg-h1 pg-h1-inner">{title}</h1>
       {lead ? <p className="pg-lead">{lead}</p> : null}
       {children}

@@ -2,14 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AppRegister } from '@/components/app/AppRegister';
 import { FloatingCta } from '@/components/home/FloatingCta';
-import { BottomTabs } from '@/components/layout/BottomTabs';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { PREFS_BOOT_SCRIPT, PreferencesProvider } from '@/lib/preferences';
 import '@/styles/tokens.css';
 import '@/styles/components.css';
 import '@/styles/pages.css';
-import '@/styles/refresh.css';
 import '@/styles/grail.css';
 
 export const metadata: Metadata = {
@@ -24,7 +22,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#F7F2E8',
+  themeColor: '#0B1F33',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -41,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter />
           <FloatingCta />
-          <BottomTabs />
           <AppRegister />
         </PreferencesProvider>
       </body>

@@ -11,7 +11,6 @@ export default function PausasEnergizantes() {
     <div className="pg-wrap pg-page">
       <PageHead
         over="Pausar agora"
-        overColor="var(--terra-ink)"
         title="Pausas energizantes"
         lead={`${energizers.length} ideias de atividades para mexer o corpo, brincar e se conectar com as pessoas, sozinho(a) ou em grupo. Desacelerar também pode ser leve e divertido.`}
       />

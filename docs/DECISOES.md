@@ -54,9 +54,14 @@ Os textos das práticas e dos 12 conteúdos foram escritos para o projeto com pa
 - Sem auditoria com leitores de tela nem teste com pessoas usuárias.
 - Os registros CNES confirmam o serviço de PICS na unidade, não a modalidade, o dia nem o horário (a planilha e o site dizem isso).
 
-## Direção "Grail" (início)
+## Direção "Grail" (site inteiro)
 
-- Início reescrito conforme o canvas "Direção Grail": hero noturno com título em caixa-alta, peças ilustradas (água, anéis, pedras, pontos, horizonte) e cartões de práticas reais flutuando em 3D, inclinação pelo ponteiro (até 6°), numeral fantasma "01:45", folha de areia que sobe com o índice de práticas, chips de editoria e botão fixo "Pausar agora".
-- Movimento em `HomeMotion` (ponteiro e rolagem via variáveis CSS); desligado por "reduzir movimento" (sistema e botão do portal). Nada depende de animação para entender o conteúdo.
-- Estilos em `src/styles/grail.css` (carregado depois de `refresh.css`). No modo app/mobile o cabeçalho continua claro e o botão fixo some (a aba "Pausar" cumpre o papel).
-- Pendente: aplicar a mesma linguagem ao `/app` e às páginas internas.
+Fonte: canvas "Desacelera(AÇÃO) — Direção Grail" (Main, Mobile e Sistema). Substitui o visual "Um dia no rio" por inteiro (`refresh.css` removido; tudo em `src/styles/grail.css`).
+
+- **Estrutura:** capítulos 01 a 05 com etiquetas nos cantos, títulos em Source Serif 4 caixa alta (H1 88–132 px no desktop, 44–52 px no celular), cartões de prática em profundidade, folha de areia que sobe a −1° e numeral fantasma "01:45" atrás do celular.
+- **Início (`HomeView`, usado em `/` e `/app`):** hero noturno "Como está o seu ritmo hoje?", cena 3D em CSS (perspectiva e rotação, sem WebGL) com cinco peças e três cartões; quatro atalhos por necessidade (levam a práticas e páginas reais); cap. 01 "Tudo urgente. Nada respira."; cap. 02 celular com respiração; cap. 03 quatro pausas reais (texto e duração vêm de `practices.ts`); cap. 04 mapa e Sala (horários simulados, três por vez); cap. 05 cinco editorias que filtram `/conteudos?editoria=`.
+- **Global:** cabeçalho noturno com frase de apoio e "Agendar sala"; menu em tela cheia em caixa alta; rodapé "Seu tempo também importa."; botão fixo central "Pausar agora" (some nas telas de prática e de jogos); páginas internas com etiqueta de canto, H1 em caixa alta e fundo de areia.
+- **Removido:** barra de abas do app (`BottomTabs`), "Pausa do dia", frase que escolhe, letreiro e cena do rio. O app instalado usa o mesmo início; a navegação fica no menu.
+- **Dado real mantido:** nada do canvas virou dado inventado. Os textos dos cartões da cena são cópia do canvas e correspondem a práticas reais (Respiração 4–6, Grounding 5-4-3-2-1, Relaxar mandíbula e mãos). O aviso de "dados demonstrativos" do mapa virou nota de fonte, porque os lugares vêm das planilhas.
+- **Movimento:** `HomeMotion` (ponteiro até 6° e rolagem por variáveis CSS). Desligado por "reduzir movimento" (sistema e botão do portal); cenas ficam estáticas.
+- **Temas:** claro, escuro e alto contraste redefinem `--night`, `--water`, `--paper`, `--foot` e `--ghost`.
