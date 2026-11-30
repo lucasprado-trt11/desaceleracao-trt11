@@ -65,3 +65,10 @@ Fonte: canvas "Desacelera(AÇÃO) — Direção Grail" (Main, Mobile e Sistema).
 - **Dado real mantido:** nada do canvas virou dado inventado. Os textos dos cartões da cena são cópia do canvas e correspondem a práticas reais (Respiração 4–6, Grounding 5-4-3-2-1, Relaxar mandíbula e mãos). O aviso de "dados demonstrativos" do mapa virou nota de fonte, porque os lugares vêm das planilhas.
 - **Movimento:** `HomeMotion` (ponteiro até 6° e rolagem por variáveis CSS). Desligado por "reduzir movimento" (sistema e botão do portal); cenas ficam estáticas.
 - **Temas:** claro, escuro e alto contraste redefinem `--night`, `--water`, `--paper`, `--foot` e `--ghost`.
+
+## Logomarca oficial do TRT11
+
+- Fonte: "LOGO TRT11 - APLICAÇÕES.pdf" (folha com as versões da marca sobre fundos claros e escuros). O PDF é vetorial; as versões foram extraídas como SVG (caminhos e preenchimentos, sem rasterizar) em `public/brand/`.
+- Escolha: no cabeçalho (fundo noturno) vai a versão horizontal para fundo escuro, "TRT-11ª REGIÃO · Amazonas e Roraima", ao lado do nome do portal; no rodapé, a versão com o nome por extenso; na página Sobre, a versão colorida com o nome por extenso. A versão horizontal é a mais legível em 32 px de altura; a vertical não cabe no cabeçalho.
+- No celular o cabeçalho não mostra a marca (falta espaço); ela aparece no rodapé.
+- As cores vieram do PDF em CMYK e foram convertidas para RGB por fórmula simples. Se a Comunicação tiver os valores RGB/Pantone oficiais, vale trocar nos SVG para a cor sair idêntica.

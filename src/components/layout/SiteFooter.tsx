@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Trt11Logo } from '@/components/ui/Trt11Logo';
 
 const LINKS: [string, string][] = [
   ['Sobre', '/sobre'],
@@ -9,6 +10,7 @@ const LINKS: [string, string][] = [
 export function SiteFooter() {
   return (
     <footer className="dz-footer">
+      <Trt11Logo variant="completa-escura" height={44} className="footer-logo" />
       <p className="footer-sign">Seu tempo também importa.</p>
       <nav aria-label="Institucional" className="footer-links">
         {LINKS.map(([label, href]) => (

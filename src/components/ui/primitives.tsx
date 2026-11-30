@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Icon } from './Icon';
+import { Trt11Logo } from './Trt11Logo';
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ');
 
@@ -15,7 +16,11 @@ export function Wordmark({ size, showOrg, className }: { size?: 'sm' | 'md' | 'l
           <span className="dz-wm-p">(</span>AÇÃO<span className="dz-wm-p">)</span>
         </span>
       </span>
-      {showOrg ? <span className="dz-wm-org">TRT11</span> : null}
+      {showOrg ? (
+        <span className="dz-wm-org">
+          <Trt11Logo variant="horizontal-escuro" height={32} decorative />
+        </span>
+      ) : null}
     </span>
   );
 }

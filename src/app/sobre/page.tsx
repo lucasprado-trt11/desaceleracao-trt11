@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHead } from '@/components/layout/PageChrome';
+import { Trt11Logo } from '@/components/ui/Trt11Logo';
 
 export const metadata: Metadata = { title: 'Sobre' };
 
@@ -13,6 +14,7 @@ export default function Sobre() {
   return (
     <div className="pg-wrap pg-page">
       <PageHead over="Sobre" title="Sobre o Desacelera(AÇÃO)" lead="Um espaço digital do TRT11 para cuidar do ritmo, da mente e do bem-estar." />
+      <Trt11Logo variant="completa-colorida" height={56} className="sobre-logo" />
       <p className="hm-manifest" style={{ textAlign: 'left', margin: 0, maxWidth: '34ch' }}>
         Desacelerar não é abandonar a ação. É agir com <em>mais presença, clareza e cuidado.</em>
       </p>
