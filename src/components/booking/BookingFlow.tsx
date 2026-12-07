@@ -107,7 +107,7 @@ export function BookingFlow() {
         <section className="rm-panel" aria-label={STEPS[step]}>
           {step === 0 && (
             <fieldset className="dz-privacy">
-              <legend className="pg-h3" style={{ marginBottom: 'var(--space-3)' }}>Escolha o local</legend>
+              <legend className="pg-h3" style={{ marginBottom: 'var(--space-3)' }}>{ROOM_LOCATIONS.length > 1 ? 'Escolha o local' : 'Local da Sala'}</legend>
               {ROOM_LOCATIONS.map((l) => (
                 <label key={l.id} className={`dz-radio${location === l.id ? ' dz-radio-on' : ''}`}>
                   <input type="radio" name="local" checked={location === l.id} onChange={() => { setLocation(l.id); setTime(null); }} />

@@ -174,7 +174,7 @@ export function HomeView() {
             <p className="k-navy">Sala de Bem-Estar</p>
             <h3 className="c4-room-t">Reserve um tempo e um espaço para você.</h3>
             <RoomSlots />
-            <p className="c4-room-s">Horários simulados. A Sala não substitui atendimento médico, psicológico ou de emergência.</p>
+            <p className="c4-room-s">A Sala fica em Manaus. Horários simulados. A Sala não substitui atendimento médico, psicológico ou de emergência.</p>
             <Link href="/sala-de-bem-estar/agendar" className="pill-navy pill-sm c4-room-btn">
               Agendar sala
             </Link>

@@ -3,10 +3,10 @@ import type { BookingSlot } from './types';
 /**
  * Dados DEMONSTRATIVOS da Sala de Bem-Estar (isDemo: true).
  * Localização, capacidade, horários e regras oficiais dependem de decisão institucional.
+ * A Sala existe somente em Manaus; não há Sala de Bem-Estar em Boa Vista.
  */
 export const ROOM_LOCATIONS = [
   { id: 'demo-manaus', label: 'Sala de Bem-Estar — Manaus (local demonstrativo)' },
-  { id: 'demo-boa-vista', label: 'Sala de Bem-Estar — Boa Vista (local demonstrativo)' },
 ];
 
 export const MODALITIES = [

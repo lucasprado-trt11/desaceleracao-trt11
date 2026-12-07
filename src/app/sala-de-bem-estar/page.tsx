@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Sala de Bem-Estar' };
 export default function Sala() {
   return (
     <div className="pg-wrap pg-page">
-      <PageHead over="Sala de Bem-Estar" title="Reserve um tempo e um espaço para você." lead="Pausa silenciosa, meditação, descanso breve ou alongamento leve, em horários reservados.">
+      <PageHead over="Sala de Bem-Estar" title="Reserve um tempo e um espaço para você." lead="Pausa silenciosa, meditação, descanso breve ou alongamento leve, em horários reservados. A Sala fica em Manaus.">
         <div className="dz-controls" style={{ justifyContent: 'flex-start', marginTop: 'var(--space-4)' }}>
           <Button variant="primary" size="lg" icon="calendar-days" href="/sala-de-bem-estar/agendar">Agendar sala</Button>
           <Button variant="secondary" size="lg" href="/sala-de-bem-estar/minhas-reservas">Minhas reservas</Button>
